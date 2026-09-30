@@ -11,10 +11,17 @@ var C = { ink:'#111827', dim:'#6b7280', red:'#dc2626', blue:'#2563eb',
           green:'#059669', gold:'#b45309', pu:'#7c3aed', hot:'#ea580c' };
 
 function svg(w, h, body){
+  /* 흰 종이 바탕 — 공용 뷰어(board-pro)의 그림 칸이 어두워 바탕이 없으면 검은 글자가 사라진다(그림18) */
   return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-height:38vh" '
        + 'xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">'
        + '<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">'
-       + '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>' + body + '</svg>';
+       + '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>'
+       + '<rect x="1" y="1" width="' + (w - 2) + '" height="' + (h - 2) + '" rx="12" fill="#fff" stroke="#e5e7eb" stroke-width="2"/>'
+       + body + '</svg>';
+}
+/* 배우기 화면과 같은 그림 — figs.js(FIGS) 에서 가져온다. 빈칸({{ }})이 있는 장은 정답 이름표를 가린다 */
+function fig(key, noLabel){
+  return window.FIG ? FIG.svgOf(key, noLabel ? { labels:false } : {}) : '';
 }
 function tx(x, y, s, o){
   o = o || {};
@@ -76,20 +83,7 @@ var LESSON = [
 
 {
   u:'① 재료를 가리는 법', t:'불꽃의 구조 — 뿌리는 탄소, 끝은 합금',
-  svg: svg(520, 245,
-    '<circle cx="60" cy="120" r="28" fill="#e5e7eb" stroke="' + C.ink + '" stroke-width="2"/>' +
-    tx(60, 166, '그라인더', {a:'middle', size:11.5, c:C.dim}) +
-    '<path d="M92,120 L200,112 M92,124 L200,124 M92,128 L200,138" fill="none" stroke="' + C.gold + '" stroke-width="2.4"/>' +
-    '<path d="M200,112 L330,100 M200,124 L330,124 M200,138 L330,152" fill="none" stroke="' + C.hot + '" stroke-width="2.4"/>' +
-    '<path d="M336,96 L336,110 M329,103 L343,103 M340,150 L340,164 M333,157 L347,157 M352,118 L352,132 M345,125 L359,125" stroke="' + C.red + '" stroke-width="1.8"/>' +
-    box(96, 172, 110, 26, '#fef3c7', C.gold) +
-    tx(151, 190, '뿌리 = 탄소량', {a:'middle', size:12.5, b:1, c:C.gold}) +
-    box(240, 172, 130, 26, '#ffedd5', C.hot) +
-    tx(305, 190, '끝 = 합금 원소', {a:'middle', size:12.5, b:1, c:C.hot}) +
-    tx(400, 118, '파열(별)', {size:13, b:1, c:C.red}) +
-    box(30, 208, 460, 34, '#eff6ff', C.blue) +
-    tx(260, 222, '뿌리의 유선 하나하나 → 탄소량 추정', {a:'middle', size:12.5, b:1, c:C.blue}) +
-    tx(260, 238, '끝부분의 모양 → Mn · Mo · W 등 합금 원소 판단', {a:'middle', size:12, c:C.dim})),
+  svg: fig('sparkparts', 1),
   cap:'같은 불꽃이라도 뿌리와 끝을 나눠 본다',
   pts:[
     '불꽃은 그냥 뭉뚱그려 보지 않고 <b>뿌리 · 중간 · 끝</b>으로 나눠 본다.',
@@ -187,23 +181,7 @@ var LESSON = [
 
 {
   u:'② 성질을 재는 법', t:'로크웰 경도 — 숫자를 외워야 한다',
-  svg: svg(520, 250,
-    box(30, 34, 220, 96, '#eff6ff', C.blue) +
-    tx(140, 56, 'HRC', {a:'middle', size:18, b:1, c:C.blue}) +
-    tx(140, 78, '다이아몬드 원뿔', {a:'middle', size:13}) +
-    tx(140, 98, '꼭지각 120°', {a:'middle', size:13.5, b:1, c:C.red}) +
-    tx(140, 120, '시험하중 150 kgf', {a:'middle', size:13.5, b:1}) +
-    box(270, 34, 220, 96, '#fef3c7', C.gold) +
-    tx(380, 56, 'HRB', {a:'middle', size:18, b:1, c:C.gold}) +
-    tx(380, 78, '강구 ⌀1.588mm', {a:'middle', size:13}) +
-    tx(380, 98, '(1/16 인치)', {a:'middle', size:12, c:C.dim}) +
-    tx(380, 120, '시험하중 100 kgf', {a:'middle', size:13.5, b:1}) +
-    box(30, 144, 460, 40, '#f0fdf4', C.green) +
-    tx(260, 160, '기준하중(예비하중)은 둘 다 10 kgf', {a:'middle', size:14, b:1, c:C.green}) +
-    tx(260, 178, '먼저 살짝 눌러 기준을 잡고, 그 다음 본하중을 건다', {a:'middle', size:12, c:C.dim}) +
-    '<path d="M150,206 L150,232 M138,232 L162,232" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<path d="M150,232 L142,246 L158,246 z" fill="' + C.red + '"/>' +
-    tx(180, 226, '깊이 차이로 경도를 읽는다', {size:12.5, c:C.dim})),
+  svg: fig('rockwell', 1),
   cap:'압입자·하중·꼭지각 — 필답에 그대로 나온다',
   pts:[
     '로크웰은 <b>눌린 깊이의 차이</b>로 경도를 읽는다. 자국 크기를 재는 브리넬·비커스와 다른 점이다.',
@@ -269,29 +247,7 @@ var LESSON = [
 
 {
   u:'② 성질을 재는 법', t:'충격시험 — 얼마나 잘 버티고 부러지나',
-  svg: svg(520, 260,
-    /* 샤르피 */
-    box(30, 30, 210, 132, '#eff6ff', C.blue) +
-    tx(135, 52, '샤르피 (Charpy)', {a:'middle', b:1, size:16, c:C.blue}) +
-    '<rect x="70" y="100" width="130" height="18" fill="#d1d5db" stroke="' + C.ink + '" stroke-width="1.6"/>' +
-    '<path d="M132,100 L135,110 L138,100" fill="#fff" stroke="' + C.red + '" stroke-width="1.6"/>' +
-    '<rect x="62" y="118" width="14" height="16" fill="' + C.dim + '"/>' +
-    '<rect x="194" y="118" width="14" height="16" fill="' + C.dim + '"/>' +
-    '<path d="M135,78 L135,96" stroke="' + C.red + '" stroke-width="2.4" marker-end="url(#ar)"/>' +
-    tx(135, 148, '양끝 받침 · 노치 반대편을 때린다', {a:'middle', size:11.5, c:C.dim}) +
-    /* 아이조드 */
-    box(280, 30, 210, 132, '#f0fdf4', C.green) +
-    tx(385, 52, '아이조드 (Izod)', {a:'middle', b:1, size:16, c:C.green}) +
-    '<rect x="368" y="78" width="18" height="62" fill="#d1d5db" stroke="' + C.ink + '" stroke-width="1.6"/>' +
-    '<rect x="352" y="132" width="50" height="16" fill="' + C.dim + '"/>' +
-    '<path d="M368,96 L374,99 L368,102" fill="#fff" stroke="' + C.red + '" stroke-width="1.6"/>' +
-    '<path d="M410,96 L392,96" stroke="' + C.red + '" stroke-width="2.4" marker-end="url(#ar)"/>' +
-    tx(385, 160, '한쪽만 물린다 (외팔보)', {a:'middle', size:11.5, c:C.dim}) +
-    tx(260, 192, '결과는 흡수에너지(J) — 클수록 질기다(인성이 좋다)',
-       {a:'middle', size:16, b:1, c:C.gold}) +
-    tx(260, 222, '온도가 낮아지면 갑자기 잘 부러진다 = 저온취성', {a:'middle', size:14.5, b:1, c:C.red}) +
-    tx(260, 246, '노치(V홈)를 파는 이유 — 힘이 한곳에 모이게 해 조건을 같게 하려고',
-       {a:'middle', size:12.5, c:C.dim})),
+  svg: fig('charpyIzod'),
   cap:'시편을 어떻게 물리느냐가 두 방식의 차이다',
   pts:[
     '<b>샤르피</b>는 시편을 <b>양끝으로 받쳐</b> 놓고 <b>노치 반대편</b>을 때린다. <b>아이조드</b>는 <b>한쪽만 물려</b>(외팔보) 노치 쪽을 때린다.',
@@ -311,21 +267,7 @@ var LESSON = [
 
 {
   u:'② 성질을 재는 법', t:'천이온도 — 추우면 갑자기 깨진다',
-  svg: svg(520, 245,
-    '<line x1="70" y1="195" x2="470" y2="195" stroke="' + C.ink + '" stroke-width="2"/>' +
-    '<line x1="70" y1="195" x2="70" y2="45" stroke="' + C.ink + '" stroke-width="2"/>' +
-    tx(64, 42, '충격치', {a:'end', size:12, b:1}) +
-    tx(474, 213, '온도', {a:'end', size:12, b:1}) +
-    '<path d="M90,180 L170,172 L230,150 L270,100 L330,70 L440,62" fill="none" stroke="' + C.blue + '" stroke-width="3"/>' +
-    '<line x1="250" y1="52" x2="250" y2="195" stroke="' + C.red + '" stroke-width="2" stroke-dasharray="5 4"/>' +
-    tx(250, 44, '천이온도', {a:'middle', size:13.5, b:1, c:C.red}) +
-    tx(150, 148, '저온 — 취성', {a:'middle', size:13, b:1, c:C.red}) +
-    tx(150, 166, '뚝 부러진다', {a:'middle', size:11.5, c:C.dim}) +
-    tx(390, 96, '고온 — 연성', {a:'middle', size:13, b:1, c:C.green}) +
-    tx(390, 114, '늘어나며 버틴다', {a:'middle', size:11.5, c:C.dim}) +
-    box(30, 208, 460, 34, '#eff6ff', C.blue) +
-    tx(260, 222, '샤르피 · 아이조드 — 진자로 때려 흡수한 에너지를 잰다', {a:'middle', size:12.5, b:1, c:C.blue}) +
-    tx(260, 238, '천이온도가 낮을수록 추운 곳에서도 안전한 재료', {a:'middle', size:12, c:C.dim})),
+  svg: fig('transition', 1),
   cap:'같은 재료라도 온도에 따라 성질이 확 달라진다',
   pts:[
     '충격시험은 재료가 <b>갑작스러운 힘</b>에 얼마나 버티는지 — 즉 {{인성}}을 알아보는 시험이다.',
@@ -529,28 +471,7 @@ var LESSON = [
 
 {
   u:'③ 속을 보는 법', t:'조직시험 — 순서를 지켜야 보인다',
-  svg: svg(520, 250,
-    (function(){
-      var st = [['① 절단', '보고 싶은 면을 자른다'],
-                ['② 마운팅', '작으면 수지에 심는다'],
-                ['③ 연마', '거친 사포 → 고운 사포'],
-                ['④ 폴리싱', '거울처럼 광을 낸다'],
-                ['⑤ 부식', '나이탈 3% 를 바른다'],
-                ['⑥ 관찰', '현미경으로 본다']], o = '';
-      for(var i = 0; i < 6; i++){
-        var x = 18 + (i % 3) * 165, y = 28 + Math.floor(i / 3) * 84;
-        o += box(x, y, 152, 66, '#f9fafb', C.blue);
-        o += tx(x + 76, y + 28, st[i][0], {a:'middle', b:1, size:16, c:C.blue});
-        o += tx(x + 76, y + 50, st[i][1], {a:'middle', size:11.5, c:C.dim});
-        if(i % 3 < 2) o += '<path d="M' + (x + 154) + ',' + (y + 33) + ' L' + (x + 162) + ',' + (y + 33)
-                        + '" stroke="' + C.ink + '" stroke-width="2" marker-end="url(#ar)"/>';
-      }
-      return o;
-    })() +
-    tx(260, 214, '부식을 안 하면 아무것도 안 보인다 — 거울면만 보인다',
-       {a:'middle', size:15.5, b:1, c:C.red}) +
-    tx(260, 242, '조직 경계가 부식액에 다르게 녹아서 무늬로 드러나는 원리',
-       {a:'middle', size:13, c:C.dim})),
+  svg: fig('prep'),
   cap:'연마 → 폴리싱 → 부식, 이 순서를 건너뛰면 조직이 안 보인다',
   pts:[
     '순서는 <b>절단 → 마운팅 → 연마 → 폴리싱 → 부식 → 관찰</b>. 하나라도 건너뛰면 조직이 안 보인다.',
@@ -570,17 +491,7 @@ var LESSON = [
 
 {
   u:'③ 속을 보는 법', t:'금속현미경 — 렌즈 이름과 배율',
-  svg: svg(520, 250,
-    '<rect x="150" y="40" width="46" height="30" fill="#bfdbfe" stroke="' + C.blue + '" stroke-width="2"/>' +
-    tx(210, 60, '접안렌즈 — 눈으로 보는 쪽', {size:13, b:1, c:C.blue}) +
-    '<line x1="173" y1="70" x2="173" y2="118" stroke="' + C.ink + '" stroke-width="2.4"/>' +
-    '<rect x="152" y="118" width="42" height="24" fill="#fca5a5" stroke="' + C.red + '" stroke-width="2"/>' +
-    tx(210, 134, '대물렌즈 — 물체에 가까운 쪽', {size:13, b:1, c:C.red}) +
-    '<rect x="120" y="164" width="110" height="14" fill="#e5e7eb" stroke="' + C.ink + '"/>' +
-    tx(175, 194, '시편', {a:'middle', size:12, c:C.dim}) +
-    box(30, 206, 460, 40, '#f0fdf4', C.green) +
-    tx(260, 224, '총배율 = 대물렌즈 배율 × 접안렌즈 배율', {a:'middle', size:14, b:1, c:C.green}) +
-    tx(260, 242, '대물 40배 × 접안 10배 = 400배', {a:'middle', size:12.5, c:C.dim})),
+  svg: fig('scope', 1),
   cap:'금속은 빛이 통하지 않아 위에서 빛을 쏘아 반사시켜 본다',
   pts:[
     '<b>물체에 가까운</b> 쪽 렌즈를 {{대물렌즈}}, <b>눈으로 보는</b> 쪽 렌즈를 {{접안렌즈}}라 한다.',
@@ -612,7 +523,7 @@ var LESSON = [
     tx(330, 190, '고운 결정립', {a:'middle', size:12.5, b:1, c:C.green}) +
     box(30, 202, 460, 42, '#f0fdf4', C.green) +
     tx(260, 220, '결정립이 고울수록 강도와 인성이 함께 좋아진다', {a:'middle', size:13.5, b:1, c:C.green}) +
-    tx(260, 238, '원 안의 결정입 수와 원주와 만나는 수로 입도를 구한다 (평적법)', {a:'middle', size:12, c:C.dim})),
+    tx(260, 238, '원 안의 결정입 수와 원주와 만나는 수로 입도를 구한다', {a:'middle', size:12, c:C.dim})),
   cap:'조직 사진 위에 원을 그려 세는 방법',
   pts:[
     '금속은 <b>결정립</b>이라는 알갱이가 모여 이루어진다. 그 크기를 나타낸 것이 {{결정입도}}다.',
