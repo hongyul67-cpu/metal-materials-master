@@ -323,14 +323,14 @@ button{font-family:inherit;cursor:pointer;border:none}
 
   <!-- ============ LEARN LIST ============ -->
   <section id="view-learn" class="hidden">
-    <div class="section-title"><button class="back" data-go="home">← 홈</button> 📖 배우기</div>
+    <div class="section-title"><button class="back" data-go="home">🏠 처음으로</button> 📖 배우기</div>
     <div class="topiclist" id="topiclist"></div>
     <p class="foot">각 주제를 끝까지 넘기면 <b>✓</b>가 붙습니다. 다 봤으면 게임과 테스트로!</p>
   </section>
 
   <!-- ============ LEARN DECK ============ -->
   <section id="view-deck" class="hidden">
-    <div class="section-title"><button class="back" data-go="learn">← 목록</button> <span id="decktitle"></span></div>
+    <div class="section-title"><button class="back" data-go="learn">← 뒤로</button> <span id="decktitle"></span></div>
     <div class="deck">
       <div class="slide" id="slide"></div>
       <div class="decknav">
@@ -343,7 +343,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 
   <!-- ============ GAMES HUB ============ -->
   <section id="view-games" class="hidden">
-    <div class="section-title"><button class="back" data-go="home">← 홈</button> 🎮 게임</div>
+    <div class="section-title"><button class="back" data-go="home">🏠 처음으로</button> 🎮 게임</div>
     <div class="gamehub">
       <button class="gcard" data-game="spark"><div class="em">🔥</div><h3>불꽃 판별</h3>
         <p>그라인더 불꽃 모양을 보고 강종을 맞혀요. (SM25C·SM45C·STC105·STD11·SKH51)</p><div class="best" id="best-spark"></div></button>
@@ -380,7 +380,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 
   <!-- ============ TEST ============ -->
   <section id="view-test" class="hidden">
-    <div class="section-title"><button class="back" data-go="home" id="testback">← 홈</button> 🎯 테스트</div>
+    <div class="section-title"><button class="back" data-go="home" id="testback">🏠 처음으로</button> 🎯 테스트</div>
     <div class="card" id="testcard"></div>
   </section>
 
@@ -1011,7 +1011,7 @@ const TESTBANK=[
 let test={i:0,order:[],correct:0,wrong:[],mistakes:0,t0:0,done:false};
 function startTest(){
   test={i:0,order:shuffle(TESTBANK.map((_,i)=>i)).slice(0,20),correct:0,wrong:[],mistakes:0,t0:Date.now(),done:false};
-  $('testback').textContent='← 홈';renderTestQ();
+  $('testback').textContent='🏠 처음으로';renderTestQ();
 }
 function renderTestQ(){
   const card=$('testcard');
