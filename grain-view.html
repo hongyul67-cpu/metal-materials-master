@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>현미경 배율과 조직 특징 읽기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f3ee;color:#17302f;font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:900px;margin:auto;padding:12px}section,header{margin-bottom:14px;padding:clamp(15px,3vw,28px);border:1px solid #cad0c4;border-radius:12px;background:#fff}h1,h2,h3,p,figure{margin:0 0 .65em}h1,h2,h3{line-height:1.35}a{color:#145754}nav,.bar,.idbox,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:8px}button,nav a,input,textarea{font:inherit}button,nav a{padding:7px 11px;border:1px solid #668983;border-radius:6px;color:#164f49;background:#f0f6ef;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b85412;outline-offset:1px}header small{display:block;color:#455f59;margin-bottom:6px}article{background:#eff5ef;border-left:4px solid #48776c;padding:14px;margin-bottom:10px}.pair{align-items:flex-start;gap:16px}.pair figure{flex:1 1 225px;min-width:0}figure b{display:block}.frame{position:relative;width:100%}.frame svg{display:block;width:100%;height:auto;border:1px solid #354541;background:#f6f5ee}.scale{width:25%;height:7px;border:solid #222;border-width:0 2px 3px;margin:6px 0 1px}.measure{font-size:.875rem}.frame button{position:absolute;inset:auto;width:33.333%;height:50%;border:1px dashed #366866;border-radius:0;background:transparent;color:#173c39;display:flex;align-items:flex-start;justify-content:flex-start;padding:2px}.frame button span{font-size:.78rem;font-weight:bold;padding:0 3px;background:#fff}.frame button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #a7410b}.frame button[aria-pressed=true] span{background:#7c320d;color:white}.sheet{border:1px solid #a9b5ad;border-radius:7px;padding:12px;margin:.5em 0 1em}.fill{border-bottom:1px solid #97a59e;min-height:2.5em}.fill strong{font-weight:600}.idbox label{flex:1 1 85px;min-width:0}label{display:block;margin:.65em 0}input,textarea{display:block;border:1px solid #80938c;border-radius:5px;padding:7px;width:100%;color:inherit}textarea{min-height:66px}.save{color:white;background:#255953}.stamp{font-weight:650}footer{font-size:.9rem}#printPair{display:none}
+@page{size:A4 portrait;margin:14mm}@media print{body{background:white;color:#111;font:11pt/1.4 "맑은 고딕",sans-serif}main{padding:0;width:100%}main>:not(#worksheet),#worksheet>button{display:none!important}#worksheet{padding:0;border:0;margin:0}#printPair{display:flex;gap:8mm}.pair figure{flex:1 1 0}.frame button{pointer-events:none}.frame button span{font-size:8pt}.fill{min-height:17mm}.sheet{margin:3mm 0;padding:3mm}h2{font-size:18pt}.who{margin:4mm 0}.scale{margin-top:1mm}.sheet b{font-size:11pt}}
+#printPair{display:flex}
+</style></head>
+<body><main><header><small>금속재료시험 · 9~10차시 · 9~10주</small><h1>현미경 배율과 조직 특징 읽기</h1><p>같은 금속 시편을 두 배율로 관찰합니다. 두 사진이 겹치는 부분을 찾고, 경계와 반복 무늬의 위치를 짝에게 설명하세요.</p><nav><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a><a href="index.html">과목 홈</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article aria-live="polite"><h3 id="slideTitle"></h3><p id="slideText"></p><b id="slideAsk"></b></article><div class="bar"><button id="prev">이전</button><span id="pageNo"></span><button id="next">다음</button></div></section>
+<section id="worksheet"><h2>시편 M7 · 배율과 시야 비교표</h2><p class="who">반 __________　번호 ______　이름 ____________</p><p>두 그림은 같은 시편을 같은 방향으로 본 모식도입니다. A의 점선 안을 B에 옮겼습니다. 굵은 눈금 막대를 단위로 각 그림의 가로 폭을 재세요.</p><div id="printPair" class="pair"></div>
+<div class="sheet"><p class="fill"><strong>9주 · 시야 A</strong>　총배율 ____배　막대 ____개　가로 폭 ____ μm</p><p class="fill"><strong>9주 · 시야 B</strong>　총배율 ____배　막대 ____개　가로 폭 ____ μm</p><p class="fill">같은 시편에서 배율을 바꾸었을 때 시야가 달라진 근거</p></div>
+<div class="sheet"><p>10주 · 위 그림 B에서 경계 한 곳을 따라 그리고, 반복선 묶음 한 곳에 동그라미를 치세요. 각 표시의 칸 이름을 적으세요.</p><p class="fill">경계의 위치와 모양</p><p class="fill">반복선의 위치와 방향 또는 끝나는 곳</p><p class="fill">짝의 판단과 비교한 위치, 같거나 고친 부분과 근거</p></div><button id="print">학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>시편 M7 · 조직 관찰도 파일 과제</h2><p>두 조직상은 수업용으로 그린 모식도입니다. A의 점선 테두리가 B의 전체 범위입니다. B에서 먼저 <b>바깥 경계</b>, 다음으로 <b>반복선</b>이 보이는 칸을 눌러 각각 표시하세요. 같은 칸도 고를 수 있습니다.</p><div id="screenPair" class="pair"></div>
+<p id="stamp" class="stamp" role="status"></p><button id="clear" type="button">표시 다시 하기</button>
+<form id="answer"><div class="idbox"><label>반<input required name="cls" maxlength="35"></label><label>번호<input required name="num" maxlength="15"></label><label>이름<input required name="student" maxlength="35"></label></div>
+<label>9주 · A와 B의 총배율, 눈금 막대 개수와 실제 가로 폭을 적고 시야의 변화를 설명하세요.<textarea name="scale" required></textarea></label>
+<label>10주 · 표시한 경계와 반복선의 좌표를 확인하고, 배율과 각 특징의 모양·방향을 설명하세요.<textarea name="trace" required></textarea></label>
+<p>짝과 같은 칸을 확인하세요. 혼자라면 가상 짝의 기록 “시야 B의 C1에서 본 사선들이 왼쪽 끝까지 이어진다”를 검토하세요.</p>
+<label>서로 확인한 칸, 짝의 판단, 지지하거나 수정하는 내용과 그림 근거를 적으세요.<textarea name="peer" required></textarea></label>
+<button class="save" type="submit">답안 파일 내려받기</button><p id="status" role="status"></p></form></section>
+<footer><a href="https://www.microscopyu.com/microscopy-basics/field-of-view">시야 개념 참고 · Nikon MicroscopyU</a></footer></main>
+<template id="grains"><svg xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchTAG" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><rect width="4.5" height="4.5" fill="#e6e4d9"/><path d="M-2,2 L2,-2 M0,4.5 L4.5,0 M2.5,6.5 L6.5,2.5" fill="none" stroke="#666963" stroke-width=".9"/></pattern></defs><g fill="#f2f0e6" stroke="#414842" stroke-width="0.9" stroke-linejoin="round">
+<polygon points="0,0 30,0 28.9,21.9 0,29.7"/>
+<polygon points="30,0 64.2,0 65.8,18.4 36,28.3 28.9,21.9"/>
+<polygon points="64.2,0 99.7,0 94.6,21.6 77.5,29.6 65.8,18.4"/>
+<polygon points="99.7,0 133.1,0 134.4,20 111.3,31.6 94.6,21.6" fill="url(#hatchTAG)"/>
+<polygon points="133.1,0 176,0 177.1,22.6 172.8,28.6 145.8,32.2 134.4,20"/>
+<polygon points="176,0 214.6,0 213.1,26.3 177.1,22.6"/>
+<polygon points="214.6,0 240,0 240,29.8 213.3,26.6 213.1,26.3"/>
+<polygon points="0,54.9 0,29.7 28.9,21.9 36,28.3 41.4,56 32,63.4" fill="url(#hatchTAG)"/>
+<polygon points="41.4,56 36,28.3 65.8,18.4 77.5,29.6 75.1,48.7 63.9,59"/>
+<polygon points="75.1,48.7 77.5,29.6 94.6,21.6 111.3,31.6 110.4,58 107.9,60"/>
+<polygon points="110.4,58 111.3,31.6 134.4,20 145.8,32.2 140.1,58"/>
+<polygon points="140.1,58 145.8,32.2 172.8,28.6 182.1,59.1 177.9,65.6 148.4,69.5" fill="url(#hatchTAG)"/>
+<polygon points="182.1,59.1 172.8,28.6 177.1,22.6 213.1,26.3 213.3,26.6 208.2,54.6"/>
+<polygon points="240,29.8 240,63 222.1,67.5 208.2,54.6 213.3,26.6"/>
+<polygon points="0,96.7 0,54.9 32,63.4 29.4,88.7"/>
+<polygon points="42.4,102.2 29.4,88.7 32,63.4 41.4,56 63.9,59 73.5,91.5"/>
+<polygon points="73.5,91.5 63.9,59 75.1,48.7 107.9,60 103.9,85.3 73.8,91.6" fill="url(#hatchTAG)"/>
+<polygon points="103.9,85.3 107.9,60 110.4,58 140.1,58 148.4,69.5 143.5,88 114.3,95.1"/>
+<polygon points="150.8,98.9 143.5,88 148.4,69.5 177.9,65.6 187.8,93.7 182.1,104.1"/>
+<polygon points="187.8,93.7 177.9,65.6 182.1,59.1 208.2,54.6 222.1,67.5 215.8,88.8"/>
+<polygon points="240,63 240,98.1 222.2,97.5 215.8,88.8 222.1,67.5"/>
+<polygon points="0,119.1 0,96.7 29.4,88.7 42.4,102.2 39.5,122.3 30.2,130.8"/>
+<polygon points="39.5,122.3 42.4,102.2 73.5,91.5 73.8,91.6 81.8,124.5 72.8,135.4"/>
+<polygon points="81.8,124.5 73.8,91.6 103.9,85.3 114.3,95.1 113.6,124.5" fill="url(#hatchTAG)"/>
+<polygon points="116.8,128.1 113.6,124.5 114.3,95.1 143.5,88 150.8,98.9 142.2,128.7"/>
+<polygon points="152.3,137.6 142.2,128.7 150.8,98.9 182.1,104.1 185,120.7"/>
+<polygon points="190,125.1 185,120.7 182.1,104.1 187.8,93.7 215.8,88.8 222.2,97.5 219.6,123.2" fill="url(#hatchTAG)"/>
+<polygon points="240,98.1 240,127 226.9,130.3 219.6,123.2 222.2,97.5"/>
+<polygon points="29.3,144 0,144 0,119.1 30.2,130.8"/>
+<polygon points="73,144 29.3,144 30.2,130.8 39.5,122.3 72.8,135.4" fill="url(#hatchTAG)"/>
+<polygon points="113.8,144 73,144 72.8,135.4 81.8,124.5 113.6,124.5 116.8,128.1"/>
+<polygon points="153.2,144 113.8,144 116.8,128.1 142.2,128.7 152.3,137.6"/>
+<polygon points="191.7,144 153.2,144 152.3,137.6 185,120.7 190,125.1"/>
+<polygon points="225.8,144 191.7,144 190,125.1 219.6,123.2 226.9,130.3"/>
+<polygon points="240,127 240,144 225.8,144 226.9,130.3"/>
+</g></svg></template>
+<script>
+const slides=[
+ ['렌즈 이름에서 총배율 읽기','시편 가까이에 있는 대물렌즈가 먼저 확대하고 접안렌즈로 다시 확대해 봅니다. 접안 10배와 대물 5배를 쓰면 총배율은 50배입니다.','대물렌즈만 10배로 바꾸면 총배율은 얼마일까요?'],
+ ['눈금 한 개를 실제 길이로 바꾸기','예시 사진 아래의 막대 하나가 40 μm(마이크로미터)이고 가로로 세 개가 꼭 맞으면 실제 폭은 120 μm입니다. 사진이 화면에서 커져도 사진과 함께 커진 막대로 재면 같은 값이 나옵니다.','인쇄물에서 자로 잰 길이를 시편 길이로 쓰려면 어떤 정보가 더 필요할까요?'],
+ ['같은 시편의 같은 자리를 찾기','넓은 시야에서 세 경계가 만나는 곳을 정합니다. 좁은 시야에서 경계가 갈라지는 방향과 옆 무늬까지 맞춰 찾으세요. 두 뷰에서 보이는 알갱이 수만으로 실제 결정립 크기가 바뀌었다고 판단할 수 없습니다.','넓은 시야의 어느 부분이 좁은 시야가 되었나요?'],
+ ['경계와 내부 무늬를 따로 표시하기','인접한 영역을 가르는 바깥 선을 하나 따라갑니다. 그다음 한 영역 안에 여러 줄이 나란히 되풀이되는 곳을 찾습니다. 경계와 만날 때 선들이 어떻게 바뀌는지 좌표로 설명하세요.','어느 위치에서 선의 방향·간격·끝점을 다시 확인할까요?'],
+ ['짝의 기록을 같은 위치에서 검토하기','“줄무늬가 있다”라는 기록에 시편 번호, 배율, 칸을 더합니다. 두 사람이 같은 칸에서 선의 끝을 확인한 뒤, 처음 문장을 지지하거나 고치고 근거를 한 문장 남깁니다.','다른 사람이 내 기록만 보고 같은 곳을 찾을 수 있을까요?']
+];
+const $=id=>document.getElementById(id), coords=['A1','B1','C1','A2','B2','C2'];
+let page=0,marks=[],prior='',id='';
+function slide(){const [title,body,ask]=slides[page];$('slideTitle').textContent=title;$('slideText').textContent=body;$('slideAsk').textContent=ask;$('pageNo').textContent=(page+1)+' / '+slides.length;$('prev').disabled=page===0;$('next').disabled=page===slides.length-1;}
+$('prev').onclick=()=>{page--;slide()};$('next').onclick=()=>{page++;slide()};slide();
+function drawFigure(host,high,interactive){
+ const fig=document.createElement('figure'),title=document.createElement('b'),frame=document.createElement('div');
+ title.textContent=high?'시야 B · 접안 10×, 대물 20×':'시야 A · 접안 10×, 대물 10×';
+ frame.className='frame';fig.append(title,frame);host.append(fig);
+ const tag=host.id+(high?'B':'A');
+ frame.innerHTML=$('grains').innerHTML.replaceAll('TAG',tag);
+ const svg=frame.querySelector('svg');
+ svg.setAttribute('viewBox',high?'60 36 120 72':'0 0 240 144');
+ svg.setAttribute('role','img');svg.setAttribute('aria-label',high?'시야 B · 윗줄 A1 B1 C1, 아랫줄 A2 B2 C2. 여러 다각형과 내부의 평행한 사선이 보인다.':'시야 A · 여러 다각형이 모인 시편과 가운데의 확대 범위');
+ if(!high)svg.insertAdjacentHTML('beforeend','<rect x="60" y="36" width="120" height="72" fill="none" stroke="white" stroke-width="2.5"/><rect x="60" y="36" width="120" height="72" fill="none" stroke="#9c4619" stroke-width="1.8" stroke-dasharray="5 2"/>');
+ if(high){coords.forEach((c,i)=>{
+   const btn=document.createElement('button');btn.type='button';btn.style.left=(i%3*100/3)+'%';btn.style.top=(Math.floor(i/3)*50)+'%';btn.innerHTML='<span>'+c+'</span>';btn.setAttribute('aria-pressed','false');
+   if(interactive){btn.dataset.cell=c;btn.setAttribute('aria-label',c+' 칸 표시');btn.onclick=()=>{if(marks.length<2){marks.push(c);updateMarks()}}}
+   else {btn.tabIndex=-1;btn.setAttribute('aria-hidden','true')}
+   frame.append(btn);
+ })}
+ const bar=document.createElement('div'),caption=document.createElement('figcaption');bar.className='scale';caption.className='measure';caption.textContent=high?'막대 1개 = 30 μm':'막대 1개 = 60 μm';fig.append(bar,caption);
+}
+for(const host of [$('screenPair'),$('printPair')]){drawFigure(host,false,false);drawFigure(host,true,host.id==='screenPair');}
+function updateMarks(){document.querySelectorAll('[data-cell]').forEach(btn=>{const cell=btn.dataset.cell,indices=marks.flatMap((m,i)=>m===cell?[i===0?'경계':'반복']:[]);btn.setAttribute('aria-pressed',String(indices.length>0));btn.querySelector('span').textContent=[cell,...indices].join(' · ')});$('stamp').textContent='경계 '+(marks[0]||'미표시')+' / 반복선 '+(marks[1]||'미표시');}
+$('clear').onclick=()=>{marks=[];updateMarks()};updateMarks();$('print').onclick=()=>window.print();
+const form=$('answer');form.onsubmit=event=>{
+ event.preventDefault();const read=n=>form.elements[n].value.trim();
+ for(const f of form.querySelectorAll('[required]'))if(!f.value.trim()){f.focus();$('status').textContent='이 칸을 작성하세요.';return;}
+ if(marks.length!==2){$('status').textContent='시야 B에서 경계와 반복선 칸을 차례로 표시하세요.';return;}
+ const answer={type:'practice-answer-v1',tool:'grainview',task:'현미경 배율과 조직 특징 읽기',cls:read('cls'),num:read('num'),name:read('student'),answers:['배율과 시야 비교 · '+read('scale'),'시편 M7 · 시야 B · 경계 '+marks[0]+' / 반복선 '+marks[1],'경계와 반복 특징 · '+read('trace'),'짝의 판단과 근거 · '+read('peer')]};
+ const signature=JSON.stringify(answer);if(prior!==signature){prior=signature;id=crypto.randomUUID()}answer.id=id;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=[answer.cls,answer.num,answer.name,'조직관찰도'].join('_').replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 전달하세요.';
+};
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script></body></html>

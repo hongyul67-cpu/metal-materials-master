@@ -1,0 +1,80 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>결함 위치에 맞는 비파괴검사 고르기 · 금속재료시험</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity,.evidence-options{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide,.evidence{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.evidence p,.task-row p{margin:.35rem 0}button[aria-pressed=true],button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model svg{display:block;margin:auto;width:100%;max-width:520px;height:auto}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}.evidence-options{margin:.7rem 0}
+@page{size:A4 portrait;margin:12mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.evidence-options,.screen{display:none!important}.paper{display:block}.evidence[hidden]{display:block!important}h2{font-size:18pt}.model,.task-row,.evidence{break-inside:avoid}.model,.evidence{font-size:10pt;line-height:1.3;margin:1.5mm 0;padding:1.5mm 3mm}.model svg{width:85mm}.model table{font-size:9pt}.evidence{border:1px solid #888}.task-row{margin:2mm 0}.task-row p{font-size:10pt;margin:0}.task-row b{font-size:11pt}.write{height:6mm}p.paper{font-size:10pt;margin:1mm 0}}
+table{width:100%;border-collapse:collapse;font-size:.95em}td,th{border:1px solid #a6b7b9;text-align:left;padding:.4em;overflow-wrap:anywhere}th{background:#eaf1ef}.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:1em}.sample{border:1px solid #9db1ab;border-radius:7px;padding:.65em}.block{height:64px;position:relative;margin:.6em 0 .3em;border:2px solid #24483d;background:linear-gradient(to right,transparent 32.8%,#7d8e8b 33%,transparent 33.4%,transparent 66%,#7d8e8b 66.3%,transparent 66.6%),#eef2ef}.block i{position:absolute;display:block;border:2px solid #263c37}.block.a i{top:-2px;left:16%;height:56%;width:4px;transform:skew(-17deg);border-width:0 0 0 3px}.block.b i{top:45%;left:76%;width:15%;height:22%;border-radius:100%;transform:rotate(-10deg)}.zones{display:flex;gap:.25em}.zones button{flex:1;padding:.35em .1em}.zones button[aria-pressed=true]{background:#1b5649;color:white}.marker{display:block;font-weight:650}.sources{font-size:.86em}.exercise{padding:.8em;background:#f3f6f2;border-left:3px solid #356b51}.exercise select{font:inherit;max-width:100%}@media print{.samples{grid-template-columns:1fr 1fr;gap:3mm}.sample{padding:1.2mm}.block{height:12mm;margin:1mm 0}.zones,.exercise,.sources,.screen,.module-nav{display:none!important}.marker,.paper{font-size:8.5pt}.task-row{margin:1mm 0;padding:1.5mm 2mm}#worksheet th,#worksheet td{font-size:8.4pt;padding:1mm}#worksheet h3{font-size:11pt;margin:2mm 0 1mm}#worksheet h2{margin:0}#worksheet p{margin:1mm 0}.write{height:6.5mm}#worksheet table{margin:1mm 0}.sample small{font-size:8pt}}</style></head><body><main><header><a href="index.html">금속재료시험 과목 홈</a><p>금속재료시험 · 11~12주 · 11~12차시</p><h1>결함 위치에 맞는 비파괴검사 고르기</h1><p>시편 단면에서 의뢰할 곳을 표시하고, 재료와 예상 결함에 맞는 검사법을 제안하세요.</p><nav><a href="#slides">설명 슬라이드</a> · <a href="#worksheet">학습지와 시편</a> · <a href="#assignment">개인 파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>11주 · 단면 읽기</small><h3>관찰 지점에 주소 붙이기</h3><p>단면도에서 윗면과 닿은 선, 윗면 아래에 갇힌 흔적을 찾아보세요. 한쪽에서 다른 쪽으로 옮겨 읽지 않도록 시편 번호와 좌·중·우 구역을 함께 적습니다.</p><p><b>연습 시편 P에서 왼쪽 윗면으로 열린 선을 발견했다면 위치 표시도에 어떻게 쓸까요?</b></p></article><article class="slide" hidden><small>11주 · 위치 표시도</small><h3>표면에 열린 흔적과 내부 흔적</h3><p>표면 개구는 흔적의 한쪽 끝이 바깥면에 닿아 있다는 뜻입니다. 내부 의심부에는 덩어리를 둘러싼 재료가 남아 있습니다. 가상 단면의 표시는 검사 의뢰 위치를 나타냅니다.</p><p><b>겉면에서 보이지 않는 흔적을 보고할 때는 어떻게 표현할까요?</b></p></article><article class="slide" hidden><small>12주 · 겉면과 표면 근처</small><h3>침투탐상과 자분탐상</h3><p>침투탐상(PT)은 비다공성 재료에서 표면에 열린 틈의 흔적을 드러냅니다. 자분탐상(MT)은 강자성 재료의 표면이나 표면 가까운 곳에서 자속이 새어 나오는 흔적을 읽습니다.</p><p><b>강자성이라는 조건을 확인하려면 의뢰 자료의 어느 칸을 봐야 할까요?</b></p></article><article class="slide" hidden><small>12주 · 내부</small><h3>초음파의 반사를 읽기</h3><p>초음파탐상(UT)은 재료 안에서 되돌아오는 음파를 이용해 내부 의심부를 살핍니다. 시편의 모양·재질과 검사할 면, 예상 결함의 방향을 검토해야 합니다.</p><p><b>가상 표의 어느 의뢰가 내부 구역을 지정했나요? 무엇을 대조하면 같은 시편인지 알 수 있나요?</b></p></article><article class="slide" hidden><small>12주 · 의뢰서 검토</small><h3>짝의 선택을 근거 두 개로 검토하기</h3><p>검사법 선정서에 시편 번호, 의뢰 구역, 재료 조건, 예상 위치를 함께 씁니다. 선택이 맞지 않으면 적용 조건표의 행을 들어 수정하고, 빠진 조건을 확인할 자료를 요청하세요.</p><p><b>표면 흔적이 보이지 않았다는 말만으로 시편 내부의 상태까지 말할 수 있을까요?</b></p></article><div class="controls"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
+<section id="worksheet"><h2>결함 위치에 맞는 비파괴검사 고르기 학습지</h2><p class="paper">금속재료시험 · 11~12차시　반 _____　번호 _____　이름 ____________</p><h3>검사 의뢰 위치 표시도</h3><p>두 그림은 의뢰자가 예상 위치를 그린 가상 단면입니다. 11주에는 각 시편에서 살펴볼 구역을 누르거나 종이 위에 동그라미를 치세요.</p>
+<div class="samples"><div class="sample"><b>A-14</b> <small>위가 윗면 · 단면 모식도</small><div class="block a" role="img" aria-label="A-14 왼쪽 홈이 윗면으로 열림"><i></i></div><div class="zones"><button type="button" data-code="A-14" aria-pressed="false" aria-label="A-14 왼쪽 구역 표시">왼쪽</button><button type="button" data-code="A-14" aria-pressed="false" aria-label="A-14 가운데 구역 표시">가운데</button><button type="button" data-code="A-14" aria-pressed="false" aria-label="A-14 오른쪽 구역 표시">오른쪽</button></div><span class="paper">　왼쪽　　　가운데　　　오른쪽</span><output aria-live="polite" class="marker">의뢰 구역 미표시</output></div><div class="sample"><b>B-27</b> <small>위가 윗면 · 단면 모식도</small><div class="block b" role="img" aria-label="B-27 오른쪽 가운데 높이의 내부 타원"><i></i></div><div class="zones"><button type="button" data-code="B-27" aria-pressed="false" aria-label="B-27 왼쪽 구역 표시">왼쪽</button><button type="button" data-code="B-27" aria-pressed="false" aria-label="B-27 가운데 구역 표시">가운데</button><button type="button" data-code="B-27" aria-pressed="false" aria-label="B-27 오른쪽 구역 표시">오른쪽</button></div><span class="paper">　왼쪽　　　가운데　　　오른쪽</span><output aria-live="polite" class="marker">의뢰 구역 미표시</output></div></div>
+<table><caption>교사 제시 시편 카드</caption><thead><tr><th>시편</th><th>재료와 검사면</th><th>의뢰 내용</th></tr></thead><tbody><tr><th>A-14</th><td>비다공성 알루미늄 합금, 비자성. 윗면 노출.</td><td>왼쪽 홈의 끝에서 윗면으로 열린 가는 흔적 확인</td></tr><tr><th>B-27</th><td>강자성 압연 강판. 넓고 평탄한 윗면 접근 가능. 표의 초음파 판독 조건 충족.</td><td>오른쪽 두께 중간에 표시한 내부 의심부 확인</td></tr></tbody></table>
+<table><caption>12주 검사법 선정에 쓰는 적용 조건표</caption><thead><tr><th>검사법</th><th>무엇을 읽나</th><th>이 의뢰에서 확인할 조건</th></tr></thead><tbody><tr><th>침투탐상 PT</th><td>액체가 스며든 틈의 표시</td><td>비다공성 재료, 표면에 열린 불연속</td></tr><tr><th>자분탐상 MT</th><td>새어 나온 자속을 따라 모인 자분</td><td>강자성 재료의 표면 또는 표면 가까운 곳</td></tr><tr><th>초음파탐상 UT</th><td>재료 내부에서 되돌아온 음파</td><td>내부 의심부, 재질·형상·접근면 등 판독 조건 확인</td></tr></tbody></table>
+<div class="exercise"><h3>먼저 풀어 볼 의뢰 C-09</h3><p>강자성 고리의 겉면 바로 아래에 표면과 이어지지 않은 흔적이 의심됩니다. 이번 의뢰의 후보인 PT와 MT 중 무엇을 제안할까요?</p><label>연습 답 <select id="trial"><option value="">선택하세요</option><option value="PT">침투탐상 PT</option><option value="MT">자분탐상 MT</option></select></label> <button type="button" id="check-trial">연습 답 확인</button><p role="status" id="trial-result"></p></div>
+<p><b>짝의 의뢰 초안</b>　“두 시편 모두 침투탐상을 의뢰하자.” 표의 조건을 근거로 유지하거나 수정하세요.</p><div class="task-row"><b>1. 시편 위치 표시도</b><p>A·B 각각의 시편 번호, 구역, 겉면과 닿는지를 적으세요.</p><div class="write"></div></div><div class="task-row"><b>2. A 검사 의뢰</b><p>A의 검사법과 근거가 된 재료 성질·흔적 위치를 쓰세요.</p><div class="write"></div></div><div class="task-row"><b>3. B 검사 의뢰</b><p>B의 검사법과 근거가 된 재료·흔적 위치 및 접근 조건을 쓰세요.</p><div class="write"></div></div><div class="task-row"><b>4. 짝 의견 수정</b><p>두 시편에 침투탐상을 쓰자는 짝의 제안 중 유지·수정할 부분과 이유를 쓰세요.</p><div class="write"></div></div><div class="task-row"><b>5. 추가 확인 자료</b><p>도해만으로 확정할 수 없는 점 하나와 B의 어떤 자료를 누구에게 요청할지 쓰세요.</p><div class="write"></div></div><button type="button" id="print">학습지 A4 인쇄</button><p class="sources">검사 원리 참고 · <a href="https://www.asnt.org/what-is-nondestructive-testing/industries/manufacturing">미국비파괴검사학회 제조업 해설</a></p></section>
+<section id="assignment"><h2>개인 파일 과제 · 검사법 선정서</h2><p><a href="#worksheet">시편 그림과 적용 조건표 다시 보기</a></p><form id="answer" data-tool="defectmethod" data-task="금속재료시험 11~12차시 · 결함 위치에 맞는 비파괴검사 고르기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div><label>시편 위치 표시도<textarea name="part1" maxlength="700" placeholder="A·B 각각의 시편 번호, 구역, 겉면과 닿는지를 적으세요." required></textarea></label><label>A 검사 의뢰<textarea name="part2" maxlength="700" placeholder="A의 검사법과 근거가 된 재료 성질·흔적 위치를 쓰세요." required></textarea></label><label>B 검사 의뢰<textarea name="part3" maxlength="700" placeholder="B의 검사법과 근거가 된 재료·흔적 위치 및 접근 조건을 쓰세요." required></textarea></label><label>짝 의견 수정<textarea name="part4" maxlength="700" placeholder="두 시편에 침투탐상을 쓰자는 짝의 제안 중 유지·수정할 부분과 이유를 쓰세요." required></textarea></label><label>추가 확인 자료<textarea name="part5" maxlength="700" placeholder="도해만으로 확정할 수 없는 점 하나와 B의 어떤 자료를 누구에게 요청할지 쓰세요." required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 답안 파일을 선생님이 안내한 곳에 제출하세요.</p></form><p class="module-nav"><a href="grain-view.html">앞 수업 · 조직 관찰</a>　<a href="test-report.html">다음 수업 · 시험 기록</a></p></section></main><script>for (const sample of document.querySelectorAll('.sample')) {
+  sample.addEventListener('click', event => {
+    const button = event.target.closest('button[data-code]');
+    if (!button) return;
+    for (const item of sample.querySelectorAll('button')) {
+      item.setAttribute('aria-pressed', String(item === button));
+    }
+    sample.querySelector('.marker').textContent = button.dataset.code + ' · ' + button.textContent + ' 표시';
+  });
+}
+const trial = document.querySelector('#trial');
+const trialButton = document.querySelector('#check-trial');
+trialButton.addEventListener('click', () => {
+  const result = document.querySelector('#trial-result');
+  if (!trial.value) { result.textContent = '검사법 하나를 고르세요.'; return; }
+  result.textContent = (trial.value === 'MT' ? '맞습니다. ' : '조건표를 다시 확인하세요. ') + 'C-09는 강자성 재료이고 의심 위치가 표면 가까이에 있어 MT에 의뢰할 수 있습니다. PT로 확인하려면 표면에 개구가 있어야 합니다.';
+  trialButton.disabled = true;
+  trial.disabled = true;
+});
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const marks = Array.from(document.querySelectorAll('.zones button[aria-pressed=true]'), b => b.dataset.code + ' ' + b.textContent);
+  if (marks.length) answers[0] += ' / 그림 표시 ' + marks.join(', ');
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script></body></html>
