@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경도와 압흔 판독 | 금속재료시험</title>
+<style>
+:root{color-scheme:light;--ink:#1b3038;--accent:#116254;--line:#b8ccc7}
+*{box-sizing:border-box}html{scroll-padding-top:14px}body{margin:0;background:#f2f6f4;color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:1rem}
+header,section{margin:.8rem 0;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(1rem,3vw,1.8rem)}
+h1,h2,h3,p{margin:.3em 0 .6em}h1{font-size:clamp(1.65rem,5vw,2.4rem)}h2{font-size:1.35rem}h3{font-size:1.12rem}a{color:var(--accent)}
+nav,.actions,.identity{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}nav a,button{font:inherit;font-weight:650;border:1px solid var(--accent);border-radius:7px;background:#fff;color:var(--accent);padding:.46rem .76rem;cursor:pointer}nav a{text-decoration:none}button:disabled{opacity:.5;cursor:default}button.primary{background:var(--accent);color:#fff}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b04c04;outline-offset:2px}
+.slide{background:#e8f3ee;border-left:5px solid var(--accent);border-radius:4px;padding:clamp(.9rem,3vw,1.7rem);font-size:clamp(1.05rem,2.2vw,1.35rem);margin:.75rem 0}.slide h3{font-size:1.35em}.slide p{max-width:55ch}
+.diagrams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.7rem}figure{margin:0;background:#fafcfb;border:1px solid var(--line);border-radius:7px;padding:.65rem}figcaption{font-weight:700}figure svg{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;margin:.6rem 0 1rem}td,th{border:1px solid var(--line);padding:.42rem;text-align:left}th{background:#eaf1ed}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;margin:.9rem 0;padding:.85rem}legend{font-weight:700}label{display:block;margin:.4rem 0;font-weight:600}input,select,textarea{display:block;font:inherit;color:inherit;border:1px solid #79968e;border-radius:5px;padding:.42rem .56rem;max-width:100%}textarea{width:100%;min-height:4rem}.identity label,.measure{flex:1 1 120px}.identity input,.measure input{width:100%}.printonly{display:none}[hidden]{display:none!important}
+@page{size:A4 portrait;margin:13mm}
+@media print{html,body,main,#worksheet{background:white;color:black;margin:0;padding:0;width:100%;max-width:none}body{font:10pt/1.35 sans-serif}main>:not(#worksheet),.screen{display:none!important}#worksheet{border:0}.printonly{display:block}.diagrams{grid-template-columns:1fr 1fr}figure{padding:2mm}figure svg{max-height:44mm}table{margin:2mm 0}td,th{padding:1.5mm}.write{border-bottom:1px solid #666;min-height:8mm}.write.long{min-height:13mm}h2{font-size:17pt}h3{font-size:12pt;margin-top:4mm}p{margin:2mm 0}.ink{color:black}}
+</style>
+</head>
+<body><main>
+<header><a href="index.html">금속재료시험 마스터</a><h1>경도와 압흔 판독</h1>
+<p>3차시에는 경도시험법을 고르고 압흔의 지름을 읽습니다. 4차시에는 두 시편의 기록을 대조하고 경도를 비교할 수 있는지 판단합니다.</p>
+<nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#worksheet">판독 학습지</a><a href="#assignment">학생 파일 과제</a></nav></header>
+<section id="slides" aria-labelledby="slides-title"><h2 id="slides-title">설명 슬라이드</h2>
+<div class="slide"><h3 id="slideTitle"></h3><p id="slideBody"></p><p id="slidePrompt"></p></div>
+<div class="actions"><button type="button" id="previous">이전 장</button><span id="position" role="status"></span><button type="button" id="next">다음 장</button><a href="#worksheet">학습지로 이동</a></div>
+<p><small>시험 원리 참고 · <a href="https://www.buehler.com/blog/brinell-hardness-testing/" target="_blank" rel="noopener noreferrer">Buehler 브리넬 경도시험 설명</a></small></p></section>
+<section id="worksheet" aria-labelledby="sheet-title"><h2 id="sheet-title">경도와 압흔 판독 학습지</h2>
+<p class="printonly">반 __________ 번호 ______ 이름 ________________</p>
+<p>아래 그림과 표는 수업용으로 만든 가상 기록입니다. A와 B의 압흔은 가로·세로 지름이 같은 원으로 단순화했습니다. 확대 그림 아래의 눈금을 읽으세요.</p>
+<button class="screen" id="printSheet" type="button">빈 학습지 A4 인쇄</button>
+<h3>3차시 · 시험법과 지름</h3>
+<p>검사자는 초경합금 구로 시편을 눌러 원형 자국을 얻었습니다. 각 그림에서 점선이 만나는 왼쪽·오른쪽 눈금을 읽고 그 차이를 구하세요.</p>
+<div class="diagrams"><figure><figcaption>시편 A</figcaption><div id="diagramA"></div></figure><figure><figcaption>시편 B</figcaption><div id="diagramB"></div></figure></div>
+<p class="printonly write">시험법 ____________________　 A 지름 ________ mm　 B 지름 ________ mm</p>
+<p class="printonly write">시험법을 고른 근거 (압입자와 자국 모양)</p>
+<h3>4차시 · 비교에 필요한 시험 기록</h3>
+<table><thead><tr><th>시편</th><th>구 지름</th><th>시험 하중</th><th>유지 시간</th></tr></thead><tbody>
+<tr><th>A</th><td>10 mm</td><td>29.42 kN</td><td>12초</td></tr><tr><th>B</th><td>10 mm</td><td>29.42 kN</td><td>12초</td></tr><tr><th>C</th><td>10 mm</td><td>기록 누락</td><td>12초</td></tr></tbody></table>
+<p>C의 평균 압흔 지름은 2.5 mm입니다. A와 B를 먼저 비교한 뒤, A와 C에 대해서도 오늘 기록만으로 결론을 낼 수 있는지 결정하세요.</p>
+<div class="printonly"><p class="write long">A와 B의 경도 순서와 근거</p><p class="write long">A와 C의 판단과 근거</p><p class="write long">판단에 활용한 조건 또는 더 확인할 조건</p></div>
+<a class="screen" href="#assignment">판독한 값으로 파일 과제 작성</a></section>
+<section id="assignment" aria-labelledby="task-title"><h2 id="task-title">학생 파일 과제</h2>
+<form id="answerForm">
+<fieldset><legend>3차시 · 시험법과 판독값</legend>
+<label>사용한 경도시험법<select required name="method"><option value="">선택하세요</option><option>로크웰</option><option>브리넬</option><option>비커스</option></select></label>
+<label>시험법을 고른 근거 (압입자와 자국 모양)<textarea name="reasonMethod" required maxlength="480"></textarea></label>
+<div class="identity"><label class="measure">A 압흔 지름 (mm)<input type="number" min="0.1" max="10" step="0.1" name="a" required></label>
+<label class="measure">B 압흔 지름 (mm)<input type="number" min="0.1" max="10" step="0.1" name="b" required></label></div></fieldset>
+<fieldset><legend>4차시 · 측정값과 조건으로 판단</legend>
+<label>A와 B의 경도<select name="ab" required><option value="">선택하세요</option><option>A가 높다</option><option>B가 높다</option><option>같다</option><option>판단을 보류한다</option></select></label>
+<label>A와 B의 지름과 시험 조건을 이용한 근거<textarea name="reasonAB" required maxlength="480"></textarea></label>
+<label>A와 C의 경도<select name="ac" required><option value="">선택하세요</option><option>A가 높다</option><option>C가 높다</option><option>같다</option><option>판단을 보류한다</option></select></label>
+<label>A와 C의 판단에 사용했거나 더 확인할 조건과 이유<textarea name="reasonAC" required maxlength="480"></textarea></label></fieldset>
+<div class="identity"><label>반<input name="cls" required maxlength="20" autocomplete="off"></label><label>번호<input name="num" required maxlength="10" autocomplete="off"></label><label>이름<input name="name" required maxlength="30" autocomplete="off"></label></div>
+<p><button class="primary" type="submit">학생 답안 파일 받기</button></p><p id="status" role="status">내려받은 JSON 파일을 선생님이 안내한 곳에 제출하세요.</p>
+</form><a href="https://hongyul67-cpu.github.io/cheolgyoan-master/grade-practical.html#file-grading">교사용 파일 채점</a></section>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const slides=[
+  ['3차시 · 무엇을 재는 시험일까?', '브리넬은 구가 남긴 자국의 지름, 비커스는 사각 압흔의 두 대각선, 로크웰은 압입 깊이의 변화로 경도를 구합니다.', '세 시험 중 현미경으로 둥근 자국의 지름을 읽는 시험을 골라 보세요.'],
+  ['3차시 · 두 끝점이 지름을 정한다', '같은 줄의 왼쪽 끝 눈금이 1.0 mm, 오른쪽 끝이 4.5 mm이면 지름은 3.5 mm입니다. 실제 브리넬 판독에서는 서로 직각인 두 방향의 지름을 재어 평균을 냅니다.', '자국의 오른쪽 끝 눈금만 기록하면 어떤 오차가 생길까요?'],
+  ['4차시 · 시험 조건을 먼저 맞춘다', '구 지름, 하중, 유지 시간이 같은 조건에서 더 작은 자국을 남긴 시편의 브리넬 경도가 더 높습니다. 같은 조건에서 눌린 정도를 비교하는 것입니다.', '두 시험 기록에서 어떤 칸을 나란히 확인할지 짚어 보세요.'],
+  ['4차시 · 결론을 낼 근거가 충분한가?', '시험 하중이 달라지면 같은 재료에서도 자국 크기가 달라질 수 있습니다. 기록이 비어 있으면 필요한 조건을 확인한 뒤 비교하세요.', '학습지의 두 비교에서 각각 결론, 지름, 시험 조건을 한 문장으로 연결하세요.']
+];
+let current=0;
+function showSlide(){
+  const [title,body,prompt]=slides[current];
+  byId('slideTitle').textContent=title;byId('slideBody').textContent=body;byId('slidePrompt').textContent=prompt;
+  byId('position').textContent=(current+1)+' / '+slides.length;
+  byId('previous').disabled=current===0;byId('next').disabled=current===slides.length-1;
+}
+byId('previous').onclick=()=>{current--;showSlide()};
+byId('next').onclick=()=>{current++;showSlide()};showSlide();
+// Both specimens use the same optical scale. Coordinates below are millimetres.
+function drawScale(host,left,right){
+  const x=mm=>30+40*mm;
+  const r=(x(right)-x(left))/2,center=x(left)+r;
+  let scale='';
+  for(let half=0;half<=12;half++){
+    const mm=half/2;
+    scale+='<path d="M'+x(mm)+' 184v'+(half%2===0?'10':'5')+'" stroke="#273f49"/>';
+    if(half%2===0)scale+='<text x="'+x(mm)+'" y="213" text-anchor="middle">'+mm+'</text>';
+  }
+  host.innerHTML='<svg viewBox="0 0 315 219" role="img" aria-label="압흔 양 끝 눈금은 '+left+' mm와 '+right+' mm입니다.">'+
+    '<circle cx="'+center+'" cy="92" r="'+r+'" fill="#d4e6e0" stroke="#284b40" stroke-width="2"/>'+
+    '<path d="M'+x(left)+' 92H'+x(right)+' M'+x(left)+' 92V184 M'+x(right)+' 92V184" fill="none" stroke="#344953" stroke-dasharray="5 3"/>'+
+    '<path d="M30 184H270" stroke="#273f49"/><g fill="#1b3038" font-family="sans-serif" font-size="14">'+scale+'<text x="281" y="194">mm</text></g></svg>';
+}
+drawScale(byId('diagramA'),0.5,3.5);drawScale(byId('diagramB'),1,5);
+byId('printSheet').onclick=()=>window.print();
+const form=byId('answerForm');let previousContent='',submissionId='';
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  for(const field of form.elements){
+    if(field.required&&!field.value.trim()){
+      field.value='';field.reportValidity();return;
+    }
+  }
+  const v=Object.fromEntries(Array.from(new FormData(form),([k,t])=>[k,t.trim()]));
+  const answers=[
+    '3차시 | 가상 구형 압입 시험에서 선택한 시험법: '+v.method+' / 압입자와 자국 모양을 이용한 근거: '+v.reasonMethod,
+    '3차시 | 가상 판독값: A '+v.a+' mm, B '+v.b+' mm',
+    '4차시 | A와 B: '+v.ab+' / 판독값과 시험 조건을 이용한 근거: '+v.reasonAB,
+    '4차시 | A와 C(평균 2.5 mm, 하중 기록 누락): '+v.ac+' / 판단 근거와 확인할 조건: '+v.reasonAC
+  ];
+  const payload={type:'practice-answer-v1',tool:'hardness',cls:v.cls,num:v.num,name:v.name,task:'금속재료시험 3~4차시 · 경도와 압흔 판독 (가상 기록)',answers};
+  const content=JSON.stringify(payload);
+  if(previousContent!==content){submissionId=crypto.randomUUID();previousContent=content}
+  payload.id=submissionId;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=href;
+  link.download=('금속재료시험_압흔_'+v.cls+'_'+v.num+'_'+v.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);
+  byId('status').textContent='답안 파일을 생성했습니다. 내려받은 파일을 선생님께 전달하세요.';
+});
+</script></body></html>
