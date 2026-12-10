@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시편 검사 의뢰에 답하기 · 금속재료시험</title>
+<link rel="stylesheet" href="observation-unit.css">
+<style>
+.request{border-left:4px solid #23635b;padding:.4em 1em;background:#edf4ef}
+.record-list{display:grid;gap:.5rem;margin:.65rem 0}
+.record-list button{text-align:left}
+.record-list button[aria-expanded=true]{background:#255b54;color:white}
+.record{border:1px solid #9bb6ae;padding:.55em .8em;margin:.1em 0 .7em}
+.record h4{margin:.2em 0}.step{font-weight:700;color:#315f57}
+@media print{
+  #worksheet .record-list button,#worksheet .screen{display:none!important}
+  #worksheet .record[hidden]{display:block!important}
+  #worksheet .record-list{display:block;margin:1mm 0}
+  #worksheet .record{margin:1mm 0;padding:1mm 2mm}
+  #worksheet .record h4,#worksheet p,#worksheet h3{margin:1mm 0}
+  #worksheet .request{padding:1.5mm 2mm}
+  #worksheet li{margin:1.5mm 0}
+}
+</style>
+</head>
+<body><main>
+<header><a href="index.html">금속재료시험 과목 홈</a><p>15~17주 · 기존 15~16차시</p>
+<h1>시편 검사 의뢰에 답하기</h1><p>이송 장치에 들어갈 안내 핀의 검사 성적이 도착했습니다. 의뢰한 성질과 시편 번호를 따라 두 전표를 찾고, 품질 담당자에게 결과를 회신하세요.</p>
+<nav><a href="#slides">설명 슬라이드</a><a href="#worksheet">학습지와 원기록</a><a href="#assignment">개인 파일 과제</a></nav></header>
+<section id="slides"><h2>검사 의뢰에서 회신까지</h2>
+<article><b>15주 · 의뢰서 분해</b><h3>‘단단하고 충격에 버티는가’를 두 질문으로</h3><p>경도는 눌림에 대한 저항을, 충격 시험의 흡수 에너지는 특정 조건에서 시편이 파단될 때 흡수한 에너지를 나타냅니다. 품질 담당자가 제시한 단위와 비교 조건을 각각 찾아보세요.</p><p>두 성질 중 하나만 알면 다른 하나도 판정할 수 있을까요?</p></article>
+<article hidden><b>15주 · 검사 의뢰 답변 초안</b><h3>결과지를 열기 전에 계획 세우기</h3><p>접수 번호를 먼저 대조합니다. 경도용 동반 시편에는 열처리 상태와 측정면이, 충격용 동반 시편에는 노치 모양과 온도가 지정돼 있는지 확인하세요. 확인을 마친 뒤 각 시편의 시험 기록을 순서대로 요청합니다.</p><p>두 시편의 번호가 달라도 같은 의뢰로 묶을 수 있는 근거는 무엇일까요?</p></article>
+<article hidden><b>16주 · 원기록 찾기</b><h3>전표 표지의 번호를 먼저 읽기</h3><p>전표 번호만으로 같은 건이라고 판단하기 어렵습니다. 접수표의 로트·시편 번호를 원기록의 머리글과 맞추고, 방법과 조건이 일치한 뒤에 숫자를 옮기세요.</p><p>값이 더 높은 전표가 다른 로트면 어느 칸에 따로 적을까요?</p></article>
+<article hidden><b>16주 · 결과 대조표</b><h3>‘각각’과 ‘평균’을 구별하기</h3><p>기준이 각 측정값에 적용되면 세 값 모두와 비교합니다. 충격 값은 시험 온도와 노치 모양이 일치하는 전표에서 읽습니다.</p><p>연습 사례의 경도 허용 범위가 100~110이고 세 결과가 99, 106, 107이라면 평균만으로 통과를 결정할 수 있을까요?</p></article>
+<article hidden><b>17주 · 개인 시험 보고서</b><h3>현재 시편과 로트 전체의 범위 구별하기</h3><p>두 성질을 각각 판정하고 결과가 다르면 회신에 둘 다 적습니다. 동반 시편 수가 적으면 로트 전체의 처리는 보류하고 추가 시편·채취 위치 또는 의뢰 기준을 확인할 담당자를 지정하세요.</p><p>같은 로트의 다른 위치에서 어떤 기록이 오면 처음 의견을 갱신할 수 있을까요?</p></article>
+<div class="row"><button type="button" id="prev">이전 장</button><output id="position" aria-live="polite"></output><button type="button" id="next">다음 장</button></div></section>
+<section id="worksheet"><h2>시편 검사 의뢰에 답하기 학습지</h2>
+<p>금속재료시험 15~17주　반 ______　번호 ______　이름 ____________</p>
+<div class="request"><h3>품질 의뢰서 Q41 · 이송 장치 안내 핀</h3><p>가상 의뢰 조건입니다. 로트 L41과 함께 열처리한 시편 H-41의 지정 평면에서 비커스 경도 세 점이 <strong>각각 220~245 HV10</strong>이어야 합니다. 동반 시편 I-41은 <strong>0 °C, V 노치, 흡수 에너지 22 J 이상</strong>을 요청합니다. 품질 담당자는 두 시편의 근거를 받은 뒤 로트 처리를 검토합니다.</p></div>
+<h3>검사실 원기록 봉투</h3><p class="screen">15주에는 의뢰서만 보고 초안을 씁니다. 16주에는 아래 전표를 한 장씩 열어 번호와 조건이 맞는 두 장을 찾으세요.</p>
+<div class="record-list">
+<button type="button" aria-expanded="false" aria-controls="record-17">전표 T17 열기</button>
+<div class="record" id="record-17" hidden><h4>T17 · 경도 기록</h4><p>의뢰 Q41 / 로트 L41 / H-41. 동반 열처리 시편의 지정 평면, 비커스 HV10. ① 234　② 239　③ 235 HV10.</p></div>
+<button type="button" aria-expanded="false" aria-controls="record-21">전표 T21 열기</button>
+<div class="record" id="record-21" hidden><h4>T21 · 충격 기록</h4><p>의뢰 Q42 / 로트 L42 / I-42. V 노치, 0 °C, 흡수 에너지 28 J. 이송 장치 예비 핀의 별도 접수 건.</p></div>
+<button type="button" aria-expanded="false" aria-controls="record-24">전표 T24 열기</button>
+<div class="record" id="record-24" hidden><h4>T24 · 충격 기록</h4><p>의뢰 Q41 / 로트 L41 / I-41. 동반 열처리 시편, V 노치, 0 °C. 눈금 보정 후 보고한 흡수 에너지 19 J.</p></div></div>
+<ol>
+<li><b>15주 · 초안</b>　확인할 두 성질과 사용할 시편, 접수 확인부터 두 결과 대조까지의 순서를 적으세요.<span class="line"></span></li>
+<li><b>16주 · 경도 원기록</b>　전표 → 로트 → 시편 → 조건 → 세 값을 화살표로 이으세요.<span class="line"></span></li>
+<li><b>16주 · 충격 원기록</b>　같은 순서로 값과 단위를 쓰고 남은 전표를 제외한 이유를 적으세요.<span class="line"></span></li>
+<li><b>17주 · 품질 회신</b>　각 기준과 값의 관계를 따로 밝히고 어떤 조건에서 회신하는지 쓰세요.<span class="line"></span></li>
+<li><b>17주 · 보고 범위</b>　현재 시편에서 내린 결론과 로트 전체에 추가로 확인할 조건을 구분하세요.<span class="line"></span></li>
+</ol><button id="print" type="button">학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 검사 의뢰 회신</h2><p><a href="#worksheet">의뢰서와 전표로 돌아가기</a></p>
+<form id="answer" data-answer-type="practice-answer-v1" data-tool="inspectrequest" data-task="금속재료시험 15~16차시 · 시편 검사 의뢰에 답하기">
+<div class="row"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>의뢰 답변 초안<textarea name="q1" maxlength="800" required placeholder="확인할 두 성질·시편 조건과 제안하는 순서를 적으세요."></textarea></label>
+<label>경도 원기록 대조<textarea name="q2" maxlength="800" required placeholder="전표 번호, 로트·시편, 방법과 세 값을 단위와 함께 기록하세요."></textarea></label>
+<label>충격 원기록 대조<textarea name="q3" maxlength="800" required placeholder="맞는 전표의 조건·결과와 제외한 전표 번호·이유를 쓰세요."></textarea></label>
+<label>의뢰 조건과 비교한 회신<textarea name="q4" maxlength="800" required placeholder="두 결과 각각의 기준을 들어 품질 담당자에게 회신하세요."></textarea></label>
+<label>판단 범위와 추가 요청<textarea name="q5" maxlength="800" required placeholder="현재 판단이 적용되는 범위와 추가로 누구에게 어떤 기록을 받을지 적으세요."></textarea></label>
+<button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form>
+<p><a href="test-report.html">앞 13~14차시 · 시험 조건과 단위를 갖춰 결과 보고하기</a></p></section></main>
+<script src="observation-unit.js"></script>
+<script>
+for (const button of document.querySelectorAll('button[aria-controls]')) {
+  button.addEventListener('click', () => {
+    const note = document.getElementById(button.getAttribute('aria-controls'));
+    const opening = note.hidden;
+    note.hidden = !opening;
+    button.setAttribute('aria-expanded', String(opening));
+    button.textContent = button.textContent.replace(opening ? '열기' : '닫기', opening ? '닫기' : '열기');
+  });
+}
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
