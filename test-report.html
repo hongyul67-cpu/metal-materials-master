@@ -66,4 +66,4 @@ form.onsubmit=event=>{
   const a=document.createElement('a');a.href=url;a.download=[cls,num,name,'검사기록'].join('_').replace(/[<>:"/\\|?*]/g,'_')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
   byId('status').textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
 };
-</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script></body></html>
+</script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script><script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>
