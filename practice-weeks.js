@@ -66,6 +66,6 @@ window.weekPractice={"base": "https://hongyul67-cpu.github.io/metal-materials-ma
   /* 보이는 장 머리글의 「N주」로 주를 정한다(links/lesson-nav.js 도 ?w=N 때 단추를 눌러 넘기므로 누른 수만 세면 어긋남) */
   const headWeek = () => { const v = Array.prototype.find.call(box.querySelectorAll('.slide'), el => !el.hidden && el.offsetParent !== null) || box; const s = v.querySelector('small') || v.querySelector('h3,h4'); const m = (s ? s.textContent : '').match(/(\d+)\s*주/); return m ? +m[1] : 0; };
   const sync = () => setTimeout(() => { const hw = headWeek(); if (hw >= a && hw <= b) { setWeek(hw); return; } let w = a; for (const x of weeks) if ((start[x] || 1) <= pos) w = x; setWeek(w); }, 0);
-  if (next) next.addEventListener('click', () => { pos++; sync(); });
-  if (prev) prev.addEventListener('click', () => { pos = Math.max(1, pos - 1); sync(); });
+  if (next) next.addEventListener('click', e => { if (!e.isTrusted) return; pos++; sync(); });   // 이동 띠·goTo 의 자동 넘김은 세지 않음
+  if (prev) prev.addEventListener('click', e => { if (!e.isTrusted) return; pos = Math.max(1, pos - 1); sync(); });
 })();
