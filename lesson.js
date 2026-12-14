@@ -164,6 +164,7 @@ var LESSON = [
        {a:'middle', size:13.5, b:1, c:C.gold})),
   cap:'압입자와 측정 방식만 짝지으면 다섯 가지가 한 번에 정리된다',
   pts:[
+    '브리넬 기록에서 <b>D</b>는 누르는 구의 지름, <b>d</b>는 시편에 남은 둥근 자국의 지름입니다. 눈금에서 자국의 왼쪽과 오른쪽 끝을 짚은 뒤 두 값의 차이를 적습니다.',
     '<b>브리넬(HB)</b> — <b>강구</b>로 누르고 <b>자국의 지름</b>을 현미경으로 잰다. 자국이 커서 <b>무른 재료·주물</b>에 쓴다.',
     '<b>로크웰</b> — <b>깊이</b>를 재므로 빠르고 자국이 작다. <b>HRB는 강구(100kgf)</b>로 무른 재료, <b>HRC는 다이아몬드 원뿔 120°(150kgf)</b>로 담금질한 굳은 재료.',
     '<b>비커스(HV)</b> — <b>다이아몬드 사각뿔 136°</b>로 누르고 <b>대각선 길이</b>를 잰다. 자국이 아주 작아 <b>얇은 판·표면층·도금층</b>도 잴 수 있다.',
@@ -698,6 +699,86 @@ var LESSON = [
   go:['📝 필답 CBT 20문항', HOME]
 }
 ];
+
+var classMaterials = [
+  {
+    "label": "같은 불꽃 기록에서 유선과 파열 찾기",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/specimen-clues.html?observed-stage=2#slides"
+  },
+  {
+    "label": "원래 불꽃 기록의 끝 모양 읽기",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/specimen-clues.html?observed-stage=2#slides"
+  },
+  {
+    "label": "기준 시편의 관찰 기록과 비교",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/specimen-clues.html?observed-stage=3#slides"
+  },
+  {
+    "label": "브리넬 원형 자국의 두 끝점과 지름",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/hardness.html?observed-stage=2#slides"
+  },
+  {
+    "label": "구·원형 자국·깊이의 판독 구별",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/hardness.html?observed-stage=1#slides"
+  },
+  {
+    "label": "두 시편의 시험 조건 대조",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/hardness.html?observed-stage=3#slides"
+  },
+  {
+    "label": "시편의 흡수 에너지와 시험 조건",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/tensile-impact.html?observed-stage=3#slides"
+  },
+  {
+    "label": "시험 온도와 충격 기록 대조",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/tensile-impact.html?observed-stage=3#slides"
+  },
+  {
+    "label": "시편의 실제 응력·변형률 곡선",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/tensile-impact.html?observed-stage=1#slides"
+  },
+  {
+    "label": "같은 곡선의 끝점과 파단 기록",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/tensile-impact.html?observed-stage=2#slides"
+  },
+  {
+    "label": "같은 하중을 받은 지지대의 시간 기록",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/service-damage.html?observed-stage=2#slides"
+  },
+  {
+    "label": "마모 흔적과 같은 위치의 두께",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/service-damage.html?observed-stage=3#slides"
+  },
+  {
+    "label": "시편 번호와 기준편 관찰 기록",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/specimen-clues.html?observed-stage=3#slides"
+  },
+  {
+    "label": "같은 현미경 시야 위치 찾기",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/grain-view.html?observed-stage=3#slides"
+  },
+  {
+    "label": "대물렌즈와 접안렌즈의 총배율",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/grain-view.html?observed-stage=1#slides"
+  },
+  {
+    "label": "조직의 경계와 내부 무늬 찾기",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/grain-view.html?observed-stage=4#slides"
+  },
+  {
+    "label": "표면에 열린 흔적과 내부 위치",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/defect-method.html?observed-stage=2#slides"
+  },
+  {
+    "label": "검사 대상·위치·적용 조건 대조",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/defect-method.html?observed-stage=3#slides"
+  },
+  {
+    "label": "시험 전표의 단위와 시편 번호 추적",
+    "url": "https://hongyul67-cpu.github.io/metal-materials-master/test-report.html?observed-stage=4#slides"
+  }
+];
+classMaterials.forEach(function(material, index){ LESSON[index].materials = [material]; });
 
 var UNITS = (function(){
   var order = [], map = {};

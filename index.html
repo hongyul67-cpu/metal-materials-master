@@ -336,6 +336,7 @@ button{font-family:inherit;cursor:pointer;border:none}
         <div class="progtxt" style="margin-top:12px">← → 키로도 넘길 수 있어요</div>
       </button>
     </div>
+    <p class="foot"><a href="slide-order.html">교재·실습 55장 순서와 학생 활동지</a></p>
     <p class="foot"><a href="specimen-clues.html">1~2차시 · 시편 외관과 불꽃 기록 판독</a></p>
     <p class="foot"><a href="hardness.html">3~4차시 · 경도와 압흔 판독 수업 및 파일 과제</a></p>
     <p class="foot"><a href="tensile-impact.html">5~6차시 · 인장과 충격 시험 비교 수업 및 파일 과제</a></p>
@@ -550,6 +551,14 @@ function giVeil(s){
   } else if(!o.ansq && lk(o.anse)) o.anse = VW(o.anse);
   return o;
 }
+
+document.addEventListener('DOMContentLoaded',function(){
+  const entry = new URLSearchParams(location.search);
+  if (!(entry.has('bp-slide') || entry.has('bp-sheet') || entry.get('bp-order')==='1')) return;
+  const open = [...document.querySelectorAll('#bp-menu,#bp-sheet,#bp-order-dialog,#bp')].some(panel=>panel.getClientRects().length && getComputedStyle(panel).visibility!=='hidden');
+  if (window.BoardPro && !open) openBoard();
+},{once:true});
+
 function openBoard(){
   if(!window.BoardPro||!(window.LESSON||[]).length){
     alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.');return;
