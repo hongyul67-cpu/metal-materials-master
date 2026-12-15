@@ -8,7 +8,7 @@
 
    자료 — 교재 「금속재료·열처리기능사 필기+실기」 PART 3·5·6(텍스트): 충격값 E = WR(cosβ − cosα),
           초음파 진동 형태(종파·횡파·표면파), 크리프 곡선 1·2·3차, 입도 FGC 비교법·FGI 절단법·FGP 평적법,
-          설퍼프린트 기호 SN·SI·SC·SD, 로크웰 HRB 강구 1.588mm·100kgf / HRC 원뿔 120°·150kgf, 기준하중 10kgf
+          설퍼프린트 기호 SN·SI·SC·SD, 로크웰 HRBW 초경구 1.588mm·100kgf / HRC 원뿔 120°·150kgf, 기준하중 10kgf
           NCS 학습모듈 「불꽃시험」: 뿌리 C·Ni / 중앙 Ni·Cr·Mn·Si / 끝 Mn·Mo·W
           필답 기출 2018-1: 계조계 · 선원 크기·거리로 생기는 흐림(반음영)
    모양만 나타낸 그림(조직·편석·마모)은 캡션에 그렇게 적었다. 자료에 없는 수치는 넣지 않았다.
@@ -99,8 +99,8 @@ var FIGS = (function () {
     } },
 
   /* ─────────── ② 브리넬 · 경도 ─────────── */
-  brinell: { cards: ['강구로 눌러 자국 크기로 경도 판단', '브리넬 경도 HB'],
-    cap: '브리넬 — 지름 D 강구를 하중 P 로 눌러, 남은 자국의 지름 d 를 잰다. 자국이 작을수록 단단하다',
+  brinell: { cards: ['초경구로 눌러 자국 크기로 경도 판단', '브리넬 경도 HBW'],
+    cap: '브리넬 — 지름 D 초경구를 하중 P 로 눌러, 남은 자국의 지름 d 를 잰다. 자국이 작을수록 단단하다',
     draw: function () {
       var s = '';
       /* 누르는 중 (단면) */
@@ -132,7 +132,7 @@ var FIGS = (function () {
         s += box(xs[i] - 54, 116, 108, 30, { fill: C.grayL, w: 1.4, r: 3 });
         if (i < 3) s += box(xs[i] - 8, 30, 16, i === 0 ? 34 : 50, { fill: C.grayM, r: 2, w: 1.2 });
       }
-      /* 브리넬 — 강구 */
+      /* 브리넬 — 초경구 */
       s += F.circle(60, 86, 26, { fill: C.blueL, c: C.blue, w: 1.8 });
       /* 비커스 — 사각뿔 136° */
       s += F.poly([[180 - 44, 98], [180 + 44, 98], [180, 116]], { close: 1, fill: C.greenL, c: C.green, w: 1.8 }) +
@@ -146,8 +146,8 @@ var FIGS = (function () {
       s += box(406, 22, 28, 94, { fill: C.paper, c: C.sub, w: 1.2, r: 3 });
       s += box(412, 76, 16, 22, { fill: C.purpleL, c: C.purple, r: 3, w: 1.4 });
       s += arrow(446, 44, 446, 104, { c: C.purple, w: 1.6, head: 8 }) + arrow(456, 104, 456, 60, { c: C.orange, w: 1.6, head: 8 });
-      var nm = ['브리넬 HB', '비커스 HV', '로크웰 HRC', '쇼어 HS'], cl = [C.blue, C.green, C.red, C.purple],
-        tool = ['강구', '다이아 사각뿔', '다이아 원뿔', '해머 낙하'], ms = ['자국 지름', '자국 대각선', '눌린 깊이', '튀어 오른 높이'];
+      var nm = ['브리넬 HBW', '비커스 HV', '로크웰 HRC', '쇼어 HS'], cl = [C.blue, C.green, C.red, C.purple],
+        tool = ['초경구', '다이아 사각뿔', '다이아 원뿔', '해머 낙하'], ms = ['자국 지름', '자국 대각선', '눌린 깊이', '튀어 오른 높이'];
       for (i = 0; i < 4; i++) {
         s += t(xs[i], 168, nm[i], { a: 'm', b: 1, c: cl[i] });
         s += t(xs[i], 192, tool[i], { a: 'm', size: 14 });
@@ -180,7 +180,7 @@ var FIGS = (function () {
       s += t(127, 249, '시험하중 150 kgf', { a: 'm', size: 14, halo: false, ans: 1 });
       s += box(246, 190, 214, 70, { fill: C.yellowL, c: C.orange, w: 1.2 });
       s += t(353, 208, 'HRB', { a: 'm', b: 1, c: C.orange, halo: false });
-      s += t(353, 230, '강구 1.588 mm', { a: 'm', size: 14, halo: false, ans: 1 });
+      s += t(353, 230, '초경구 1.588 mm', { a: 'm', size: 14, halo: false, ans: 1 });
       s += t(353, 249, '시험하중 100 kgf', { a: 'm', size: 14, halo: false, ans: 1 });
       return F.svg(480, 272, s);
     } },
@@ -258,7 +258,7 @@ var FIGS = (function () {
 
   /* ─────────── ④ 조직시험 ─────────── */
   prep: { cards: ['갈고 → 부식시키고 → 들여다본다'],
-    cap: '조직시험 순서 — 절단 → 마운팅 → 연마 → 폴리싱 → 부식 → 관찰. 부식을 안 하면 거울면만 보인다',
+    cap: '조직시험 순서 — 절단 → 마운팅 → 연마 → 폴리싱 → 부식 → 관찰. 시편과 관찰 목적에 따라 준비 단계가 달라진다',
     draw: function () {
       var s = '', cells = [], i;
       for (i = 0; i < 6; i++) cells.push([24 + (i % 3) * 150, 18 + Math.floor(i / 3) * 118]);

@@ -325,7 +325,7 @@ button{font-family:inherit;cursor:pointer;border:none}
       <button class="mode game" data-go="test">
         <div class="em">🎯</div>
         <h3>테스트</h3>
-        <p>필답 이론 + 실기 계산 20문항. 채점 후 선생님께 결과 제출까지.</p>
+        <p>개념 22문항 중 20문항을 풉니다. 계산 문제는 게임의 계산 훈련에서 연습합니다.</p>
         <div class="progtxt" id="testbesttxt" style="margin-top:12px">아직 기록 없음</div>
       </button>
       <button class="mode learn" data-board="1">
@@ -528,30 +528,6 @@ function bdSlide(s){
     'text-decoration:none">'+s.go[0]+' ↗</a>';
   return o;
 }
-/* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면
-   빈칸을 다 열 때까지 흐림으로 감싼 사본을 돌려준다(원고는 그대로). 띄어쓰기·기호는 빼고 견준다. 재료기호·전자회로 마스터와 같은 방식 */
-function giVeil(s){
-  var norm = function(x){ return String(x).replace(/<[^>]+>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/[\s·,()\[\]~\-–—→\/:.「」]+/g,''); };
-  var leak = function(txt, pts){
-    var T = norm(txt), re = /\{\{([^}]+)\}\}/g, m, all = (pts||[]).join(' ');
-    while((m = re.exec(all))){ var A = norm(m[1]); if(A && T.indexOf(A) >= 0) return true; }
-    return false;
-  };
-  var QLOCK = function(w){ return '<span class="gi-qlock">🔒 빈칸을 다 열면 '+w+'가 보여요</span>'; };
-  var VW = function(x){ return '<span class="gi-veil">'+x+'</span>'; };
-  var o = {}; for(var k in s) o[k] = s[k];
-  var lk = function(t){ return t != null && t !== '' && leak(t, o.pts); };
-  if(o.cap && lk(o.cap)) o.cap = VW(o.cap);
-  if(o.svg && lk(o.svg)) o.svg = '<div class="gi-vw"><div class="gi-veil">' + o.svg + '</div></div>';
-  if(lk(o.ask)) o.ask = QLOCK('발문') + VW(o.ask);
-  if(o.ansq && (lk(o.ansq) || (o.anso||[]).some(lk) || lk(o.anse))){
-    o.ansq = QLOCK('퀴즈') + VW(o.ansq);
-    o.anso = (o.anso||[]).map(VW);
-    if(o.anse) o.anse = VW(o.anse);
-  } else if(!o.ansq && lk(o.anse)) o.anse = VW(o.anse);
-  return o;
-}
-
 document.addEventListener('DOMContentLoaded',function(){
   const entry = new URLSearchParams(location.search);
   if (!(entry.has('bp-slide') || entry.has('bp-sheet') || entry.get('bp-order')==='1')) return;
@@ -563,7 +539,7 @@ function openBoard(){
   if(!window.BoardPro||!(window.LESSON||[]).length){
     alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.');return;
   }
-  const ALL=window.LESSON.map(bdSlide).map(giVeil),units=[];
+  const ALL=window.LESSON.map(bdSlide),units=[];
   ALL.forEach(s=>{if(units.indexOf(s.u)<0)units.push(s.u);});
   const menu=units.map(u=>{
     const list=ALL.filter(s=>s.u===u);
@@ -578,7 +554,7 @@ function openBoard(){
   BoardPro.open({
     title:'📽️ 금속재료시험 · 수업 슬라이드',
     sub:'실기(불꽃 · 경도 · 충격 · 조직)와 필답에서 실제로 묻는 것만 담았습니다.<br>'+
-        '요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 열고, 정답 뒤의 버튼으로 해당 게임 · 필답 CBT 로 넘어갑니다.',
+        '그림을 보고 설명한 뒤 <b>같이 복습하자</b>에서 근거를 확인합니다. 이 장의 활동지에서 PC 실습과 A4 인쇄를 열고 형성평가는 단원 끝에서 풉니다.',
     menu:menu
   });
 }
@@ -699,62 +675,62 @@ const LEARN=[
     <span class="hl">얼마나 단단한지(경도)</span>, <span class="hl">얼마나 잘 견디는지(충격)</span>,
     <span class="hl">무슨 강인지(불꽃·조직)</span>를 밝혀내는 작업입니다.`,
     note:`딱 이게 전부예요. 어렵게 느껴지는 용어들은 전부 "이 재료 어때?"를 알아보는 방법의 이름일 뿐입니다.`},
-   {kicker:'실기시험 구성',h:'2시간, 4가지 작업',
-    body:`실기시험에서는 시험편을 받아 아래 4가지를 하고 검사기록표를 작성합니다.`,
+   {kicker:'이 수업의 구성',h:'그림으로 읽는 네 가지 시험',
+    body:`수업에서는 준비된 그림과 기록을 관찰합니다. 실물 시험에는 장비별 교육과 교사의 안전지도가 필요합니다.`,
     kv:[['① 불꽃시험','강을 갈아 튀는 불꽃으로 강종 판별'],['② 브리넬 경도','압흔을 재서 경도값 계산'],
         ['③ 충격시험','파괴 에너지로 충격값 계산'],['④ 조직시험','연마·부식 후 현미경으로 강종 판별']],
-    tip:`필답형은 별도로 시행 — 이론 15문항(1시간). 이 도구의 "테스트"가 그 대비입니다.<br><b>2027.1.1부터(새 출제기준)</b> 실기 범위에 <b>비파괴검사</b>(방사선·초음파·자기·침투·와전류·기타)가 새로 들어갑니다.`}
+    tip:`자격시험 준비 때는 <a href="https://www.q-net.or.kr/crf005.do?id=crf00503s02&amp;jmCd=6490" target="_blank" rel="noopener">큐넷 금속재료시험기능사</a>에서 응시일에 적용되는 출제기준과 유의사항을 확인하세요.`}
  ]},
  {id:'spark',icon:'🔥',title:'① 불꽃시험',sub:'강을 갈아 불꽃으로 강종 판별',slides:[
    {kicker:'원리',h:'갈면 튀는 불꽃이 강의 신분증',
     body:`강을 그라인더에 갈면 뜨거운 쇳가루가 튀며 공기 중 산소와 반응해 <b>불꽃</b>이 됩니다.
     <span class="hl">탄소가 많을수록</span> 도중에 터지는 <b>파열(破裂)</b>이 많아지고 꽃가루가 풍성해져요.`,
-    note:`관찰 3부위 → <b>뿌리 = 유선</b>(불꽃의 색·굵기) / <b>중앙 = 파열</b>(탄소량) / <b>끝 = 꽃가루</b>. 필답 단골!`},
+    note:`관찰 3부위 → <b>뿌리</b>의 유선, <b>중앙</b>의 파열, <b>끝</b>의 꽃가루를 기록합니다. 탄소강은 유선과 파열의 상대적인 차이를 기준 시편과 대조합니다.`},
    {kicker:'저탄소 → 고탄소',h:'탄소가 늘면 파열도 는다',
     body:`아래는 실제 불꽃 모양이에요. 넘겨 보며 파열 수의 차이를 눈에 익히세요.`,
     canvas:'SM25C'},
    {kicker:'중탄소',h:'SM45C — 파열이 확 늘어남',body:`0.45%C. 파열과 꽃가루가 SM25C보다 뚜렷이 많아집니다.`,canvas:'SM45C'},
    {kicker:'고탄소 공구강',h:'STC105 — 파열·꽃가루 폭발',body:`~1.05%C. 파열이 매우 많고 끝에서 꽃가루가 활짝 핍니다.`,canvas:'STC105'},
    {kicker:'합금강의 함정',h:'STD11 — Cr이 불꽃을 "억제"',
-    body:`탄소가 있어도 <b>Cr·W·Ni</b> 같은 합금원소는 불꽃을 <span class="hl">억제</span>합니다.
+    body:`합금 원소와 그 함량에 따라 색과 파열 모양이 달라집니다. 고크롬강이나 텅스텐을 함유한 공구강의 예를 봅니다.
     STD11(고Cr)은 짧고 암적색이며 파열이 적어요.`,canvas:'STD11',
-    note:`억제 원소: <b>W, Cr, Ni, Si, Mo</b> / 촉진 원소: <b>Mn</b>. 탄소만 보면 틀립니다!`},
+    note:`Mn은 파열을 늘리기도 합니다. 불꽃 하나로 성분이나 함량을 확정할 수 없습니다.`},
    {kicker:'고속도강',h:'SKH51 — 가장 짧고 붉은 불꽃',
     body:`W을 많이 함유(고속도강)해 불꽃이 매우 짧고 붉으며, 끝에 <b>물방울(적색 꼬리)</b>이 달립니다.`,canvas:'SKH51',
-    tip:`실기 예시 강종: SKH51 · SM25C · STC105(STC3) · SM45C · STD11 — 이 5개 안에서만 답을 씁니다.`}
+    tip:`실기 예시 강종: SKH51 · SM25C · STC105(STC3) · SM45C · STD11 — 이 게임의 다섯 후보입니다.`}
  ]},
  {id:'brinell',icon:'⚖️',title:'② 브리넬 경도',sub:'압흔 지름 → 경도값 계산',slides:[
-   {kicker:'원리',h:'강구로 눌러 자국 크기로 경도 판단',
-    body:`강철 볼(지름 D)을 하중 P로 눌러 생긴 <b>압흔 지름 d</b>를 확대경으로 잽니다.
-    자국이 <span class="hl">작을수록 단단</span>(경도↑)하죠.`,
-    tip:`실기: KS에 따라 3곳을 측정해 평균 d로 계산. 50 초과면 정수까지, 50 이하면 소수 둘째자리 반올림.`},
-   {kicker:'공식',h:'브리넬 경도 HB',
+   {kicker:'원리',h:'초경구로 눌러 자국 크기로 경도 판단',
+    body:`초경합금 구(지름 D)을 하중 P로 눌러 생긴 <b>압흔 지름 d</b>를 확대경으로 잽니다.
+    같은 구와 같은 하중에서 자국이 <span class="hl">작을수록 단단</span>(경도↑)하죠.`,
+    tip:`같은 압흔의 지름을 서로 직각인 두 방향에서 재고 평균 d를 구합니다. 서로 다른 압흔의 지름을 한꺼번에 평균 내지 않습니다.`},
+   {kicker:'공식',h:'브리넬 경도 HBW',
     body:`아래 식을 외우세요. 분모의 괄호가 핵심입니다.`,
-    formula:`HB = 2P / [ πD ( D − √(D²−d²) ) ]<br><small>P: 하중(kgf) · D: 강구지름(mm) · d: 압흔지름(mm)</small>`,
-    note:`예) P=3000, D=10, d=4 → √(100−16)=9.165 → HB = 6000 / [π·10·(10−9.165)] ≈ <b>228.7</b>`},
+    formula:`HBW = 2P / [ πD ( D − √(D²−d²) ) ]<br><small>P: 하중(kgf) · D: 초경구지름(mm) · d: 압흔지름(mm)</small>`,
+    note:`예) P=3000, D=10, d=4 → √(100−16)≈9.165151 → HBW = 6000 / [π·10·(10−√84)] ≈ <b>228.77</b> (정수로는 229 HBW)`},
    {kicker:'다른 경도시험도 알아두기',h:'경도시험 4형제',
     body:`필답에 자주 나옵니다.`,
-    kv:[['브리넬 HB','강구 압입, 압흔 지름'],['비커스 HV','136° 다이아몬드 피라미드'],
-        ['로크웰 HRC','다이아몬드 원뿔 120°, 기준10·시험150kgf'],['로크웰 HRB','강구 1.588mm, 시험 100kgf'],['쇼어 HS','추를 떨어뜨려 튀는 높이(반발)']],
-    tip:`로크웰 C: 기준하중 10kgf, 시험하중 150kgf, 압입자 각 120° — 통째 암기 문제로 자주 출제!`}
+    kv:[['브리넬 HBW','초경구 압입, 압흔 지름'],['비커스 HV','136° 다이아몬드 피라미드'],
+        ['로크웰 HRC','다이아몬드 원뿔 120°, 예비 10·총 150 kgf'],['로크웰 HRBW','초경구 1.588mm, 총 100 kgf'],['쇼어 HS','추를 떨어뜨려 튀는 높이(반발)']],
+    tip:`로크웰 C: 예비하중 10 kgf, 총 시험하중 150 kgf, 압입자 각 120° — 통째 암기 문제로 자주 출제!`}
  ]},
  {id:'impact',icon:'🔨',title:'③ 충격시험',sub:'파괴 에너지 → 충격값 계산',slides:[
    {kicker:'원리',h:'추로 때려 부러뜨려 인성 측정',
     body:`노치를 낸 시험편을 <b>샤르피 충격시험기</b>로 때려 부러뜨립니다. 부러뜨리는 데 쓴 에너지가 클수록
     <span class="hl">인성(끈질김)</span>이 좋은 재료예요. 해머가 시험편을 부순 뒤 반대편으로 올라간 각도로 계산합니다.`},
    {kicker:'공식',h:'충격에너지 E 와 충격값',
-    body:`해머무게 W, 팔길이 R, 든 각도 α, 파괴 후 각도 β, 노치부 단면적 A₀.`,
-    formula:`E = W·R·(cos β − cos α) [kgf·m]<br>충격값 = E / A₀ [kgf·m/cm²]<br><small>α: 처음 든 각 · β: 부순 뒤 올라간 각 (β&lt;α)</small>`,
+    body:`W는 해머의 무게(힘), R은 회전축과 무게중심 사이 거리입니다. 각도는 연직 아래를 기준으로 읽고, 마찰과 공기 저항은 무시합니다. A₀는 노치를 뺀 원래 단면적(cm²)입니다.`,
+    formula:`E = W·R·(cos β − cos α) [kgf·m]<br>충격값 = E / A₀ [kgf·m/cm²]<br><small>α: 처음 든 각 · β: 부순 뒤 올라간 각 (β&lt;α). W를 N으로 넣으면 E는 J이며 1 kgf·m = 9.80665 J입니다.</small>`,
     note:`파괴에 에너지를 많이 쓸수록 β가 작아져 올라가는 높이가 낮아집니다 → E는 커짐.`},
    {kicker:'관련 이론',h:'천이온도 · 취성',
-    body:`온도가 낮아지면 충격값이 급격히 떨어지는 온도를 <b>천이온도</b>라 합니다. 그 아래에서는 <b>취성 파괴</b>(뚝 부러짐)가 일어나요.`,
+    body:`일부 강에서 온도가 낮아지며 흡수에너지가 급격히 줄어드는 구간에 정한 기준 온도를 <b>천이온도</b>라 합니다. 그 아래에서는 <b>취성 파괴</b>(뚝 부러짐)가 일어나요.`,
     tip:`샤르피는 노치를 때리는 쪽 반대에 두고, 아이조드는 세워서 시험 — 노치 위치가 다릅니다.`}
  ]},
  {id:'struct',icon:'🔬',title:'④ 조직시험',sub:'연마·부식 후 현미경 관찰',slides:[
    {kicker:'절차',h:'갈고 → 부식시키고 → 들여다본다',
     body:`시험편을 <b>거친연마(#800→#1200)</b> → <b>미세연마(Al₂O₃)</b> → <b>나이탈로 부식</b> → 현미경 검경합니다.
     부식액이 조직 경계를 파고들어 조직이 드러나요.`,
-    note:`나이탈 = <b>질산(HNO₃) + 에틸알콜</b>. 철강 부식용 표준 부식액입니다.`},
+    note:`나이탈 = <b>질산(HNO₃) + 에탄올</b>. 철강 부식용 부식액의 한 예입니다. 학생은 조제하거나 보관하지 않고 준비된 시편만 관찰합니다.`},
    {kicker:'기본 조직',h:'탄소강의 3대 조직',
     body:`페라이트는 연하고, 시멘타이트는 매우 단단하며, 그 둘이 층층이 겹친 게 펄라이트입니다.`,
     kv:[['페라이트(α철)','밝음, 연함, 다각형 결정립'],['시멘타이트(Fe₃C)','매우 단단, 흰 그물/판'],['펄라이트','페라이트+시멘타이트 층상(줄무늬)']],
@@ -784,15 +760,15 @@ const LEARN=[
     kv:[['연삭(abrasive)마모','경한 입자·돌기가 표면을 긁어냄'],['응착(adhesive)마모','달라붙었다 떨어지며 이탈'],['부식(corrosive)마모','부식생성물이 상대운동으로 제거됨']]}
  ]},
  {id:'ndt',icon:'📡',title:'필답 핵심 ②',sub:'비파괴·크리프·열처리',slides:[
-   {kicker:'2027 새 출제기준',h:'비파괴검사 6가지 — 무엇을 어디서 찾나',
-    body:`2027년부터 실기(필답) 범위에도 비파괴검사가 들어갑니다. 결함이 <b>속</b>에 있는지 <b>겉</b>에 있는지로 고릅니다.`,
+   {kicker:'검사의 적용 조건',h:'비파괴검사 6가지 — 무엇을 어디서 찾나',
+    body:`재질·형상과 예상 결함 위치를 함께 봅니다. 검사 기록으로 판단하고 방사선 관리구역에는 들어가지 않습니다.`,
     kv:[['방사선 RT','X선·감마선을 통과시켜 필름에 기록 — 내부 결함, 용접부'],['초음파 UT','초음파 반사 — 내부 결함, 두께 측정'],['자기(자분) MT','자석 가루가 새는 자속에 모임 — 표면·바로 밑, 자성체만'],['침투 PT','침투액이 흠에 스며듦 — 표면에 열린 흠, 비자성체도 OK'],['와전류 ET','코일의 교류가 만든 맴돌이 전류 변화 — 표면 근처, 전기가 통하는 재료만, 닿지 않고 빠름'],['기타','육안(VT) · 누설(LT) · 음향방출(AE) 등']],
-    tip:`속(내부) = RT·UT / 겉(표면) = MT·PT·ET. 와전류는 <b>도체</b>에만, 자분은 <b>자성체</b>에만 쓸 수 있어요.`},
+    tip:`속(내부) = RT·UT / 겉(표면) = MT·PT·ET. 와전류는 <b>도체</b>에만, 자분은 <b>강자성체</b>에만 쓸 수 있어요.`},
    {kicker:'초음파 탐상',h:'파의 종류 3가지',
     body:`진동 방향으로 구분합니다.`,
     kv:[['종파(縱波)','진행방향과 진동이 같음. 수직탐상·두께측정'],['횡파(전단파)','진행방향에 수직으로 진동'],['표면파(레일리파)','표면 얇은 층에 에너지 집중']]},
    {kicker:'방사선 투과검사',h:'계조계 · 반음영',
-    body:`계조계(투과도계)는 사진의 <b>대비·감도</b>를 확인하는 시험편. 선원 크기·거리 때문에 생기는 흐림을 <b>반음영(penumbra)</b>이라 합니다.`,
+    body:`계조계는 사진의 대비를, 투과도계는 지정한 선이나 구멍을 식별할 수 있는지 확인하는 데 씁니다. 선원 크기·거리 때문에 생기는 흐림을 <b>반음영(penumbra)</b>이라 합니다.`,
     tip:`투과사진 흐림 = 반음영(기하학적 흐림) — 선원이 클수록, 시험체-필름 거리가 멀수록 심해짐.`},
    {kicker:'크리프',h:'고온에서 천천히 늘어남',
     body:`일정 하중에서 시간이 지나며 서서히 변형되는 현상. 영향 인자는 <b>온도·응력(하중)·시간</b>.`,
@@ -800,7 +776,7 @@ const LEARN=[
    {kicker:'열처리',h:'4대 기본 열처리',
     body:`조직시험 강종과 함께 자주 엮여 나와요.`,
     kv:[['담금질(quenching)','급랭 → 마르텐사이트, 경화'],['뜨임(tempering)','재가열 → 인성 회복'],['풀림(annealing)','노랭 → 연화·응력제거'],['불림(normalizing)','공랭 → 조직 표준화·미세화']],
-    tip:`담금질 조직 경도순: 마르텐사이트 > 트루스타이트 > 소르바이트 > 펄라이트 > 오스테나이트 > 페라이트`}
+    tip:`일반 탄소강에서 마르텐사이트는 대체로 페라이트나 펄라이트보다 단단합니다. 탄소량과 열처리 이력도 확인하세요.`}
  ]}
 ];
 const LKEY='mmt_learned_v1';
@@ -920,7 +896,7 @@ function nextBtnAfter(container,label){
 function renderSparkQ(){
   const body=$('p-body');body.innerHTML='';
   const keys=Object.keys(SPARK),ans=keys[Math.floor(Math.random()*keys.length)],seed=Math.floor(Math.random()*90000)+10;
-  body.innerHTML=`<div class="qtext">이 불꽃의 강종은?</div>
+  body.innerHTML=`<div class="qtext">배운 다섯 모형 중 이 불꽃과 가장 가까운 강종은?</div>
     <div class="canvasbox"><canvas id="pcv" width="400" height="240"></canvas></div>`;
   drawSpark($('pcv'),ans,seed);
   const wrap=document.createElement('div');body.appendChild(wrap);
@@ -935,7 +911,7 @@ function renderSparkQ(){
 function renderStructQ(){
   const body=$('p-body');body.innerHTML='';
   const keys=Object.keys(STRUCT),ans=keys[Math.floor(Math.random()*keys.length)],seed=Math.floor(Math.random()*90000)+10;
-  body.innerHTML=`<div class="qtext">이 미세조직은?</div>
+  body.innerHTML=`<div class="qtext">준비된 여섯 모형 중 이 조직과 가장 가까운 것은?</div>
     <div class="canvasbox"><canvas id="pcv" width="400" height="240"></canvas></div>`;
   drawStruct($('pcv'),ans,seed);
   const wrap=document.createElement('div');body.appendChild(wrap);
@@ -952,14 +928,14 @@ function renderCalcQ(){
   const type=Math.random()<0.5?'brinell':'impact';
   let qtext,sub,ans,explain;
   if(type==='brinell'){
-    const P=[500,1000,1500,2000,3000][Math.floor(Math.random()*5)];
-    const D=10,d=+(2.5+Math.random()*4).toFixed(1);
+    const P=[250,500,1000,1500,3000][Math.floor(Math.random()*5)];
+    const D=10,d=(25+Math.floor(Math.random()*36))/10;
     const root=Math.sqrt(D*D-d*d);
     ans=2*P/(Math.PI*D*(D-root));
-    ans=ans>50?Math.round(ans):+ans.toFixed(2);
-    qtext=`브리넬 경도 HB를 구하시오.`;
-    sub=`P=${P}kgf, D=${D}mm, d=${d}mm  →  HB = 2P / [πD(D−√(D²−d²))]`;
-    explain=`√(${D}²−${d}²)=${root.toFixed(3)} → HB = ${2*P} / [π·${D}·(${D}−${root.toFixed(3)})] ≈ <b>${ans}</b>`;
+    ans=+ans.toFixed(2);
+    qtext=`브리넬 경도 HBW를 소수 둘째 자리까지 구하세요.`;
+    sub=`P=${P}kgf, D=${D}mm, d=${d}mm  →  HBW = 2P / [πD(D−√(D²−d²))]`;
+    explain=`√(${D}²−${d}²)≈${root.toFixed(6)} → HBW = ${2*P} / [π·${D}·(${D}−${root.toFixed(6)})] ≈ <b>${ans}</b>`;
   }else{
     const W=[10,15,20,25][Math.floor(Math.random()*4)];
     const R=[0.75,0.8,1.0][Math.floor(Math.random()*3)];
@@ -967,23 +943,24 @@ function renderCalcQ(){
     const b=[60,70,80,90][Math.floor(Math.random()*4)];
     const E=W*R*(Math.cos(b*Math.PI/180)-Math.cos(a*Math.PI/180));
     ans=+E.toFixed(2);
-    qtext=`충격에너지 E를 구하시오. (kgf·m)`;
-    sub=`W=${W}kgf, R=${R}m, α=${a}°, β=${b}°  →  E = W·R·(cosβ−cosα)`;
-    explain=`E = ${W}·${R}·(cos${b}°−cos${a}°) = ${W}·${R}·(${Math.cos(b*Math.PI/180).toFixed(3)}−(${Math.cos(a*Math.PI/180).toFixed(3)})) ≈ <b>${ans}</b> kgf·m`;
+    qtext=`손실을 무시하고 충격에너지 E를 소수 둘째 자리까지 구하세요. (kgf·m)`;
+    sub=`W=${W}kgf, R=${R}m, α=${a}°, β=${b}°  →  E = W·R·(cosβ−cosα) · 각도는 연직 아래 기준`;
+    explain=`E = ${W}·${R}·(cos${b}°−cos${a}°) ≈ ${W}·${R}·(${Math.cos(b*Math.PI/180).toFixed(6)}−(${Math.cos(a*Math.PI/180).toFixed(6)})) ≈ <b>${ans}</b> kgf·m`;
   }
   body.innerHTML=`<div class="qtext">${qtext}</div><div class="qsub">${sub}</div>
-    <input class="numin" id="calcin" type="text" inputmode="decimal" placeholder="답 입력 (소수 2자리)" autocomplete="off">
-    <div style="margin-top:12px"></div>`;
+    <input class="numin" id="calcin" type="text" inputmode="decimal" placeholder="마지막에 반올림 · 숫자만" autocomplete="off">
+    <div id="calc-note" role="status" style="margin-top:12px">중간값은 그대로 쓰고 마지막에 소수 셋째 자리에서 반올림합니다. 끝자리 0은 생략할 수 있습니다.</div>`;
   const wrap=document.createElement('div');body.appendChild(wrap);
   const chk=document.createElement('button');chk.className='btn primary wide';chk.textContent='정답 확인';
   wrap.appendChild(chk);
   chk.onclick=(ev)=>{
     if(wrap.dataset.done)return;
-    const v=parseFloat($('calcin').value);
-    if(isNaN(v)){$('calcin').classList.add('shake');setTimeout(()=>$('calcin').classList.remove('shake'),500);return;}
+    const raw=$('calcin').value.trim();
+    const v=Number(raw);
+    if(!/^\d+(?:\.\d{1,2})?$/.test(raw)||!Number.isFinite(v)){
+      $('calc-note').textContent='단위 없이 숫자만, 소수점 아래는 두 자리까지 입력하세요.';$('calcin').classList.add('shake');setTimeout(()=>$('calcin').classList.remove('shake'),500);return;}
     wrap.dataset.done='1';$('calcin').disabled=true;
-    const tol=Math.max(0.05,Math.abs(ans)*0.02); // 2% 허용
-    const right=Math.abs(v-ans)<=tol;
+    const right=v===ans;
     if(right){FX.ok($('calcin'),ev);play.combo++;play.maxcombo=Math.max(play.maxcombo,play.combo);play.correct++;hitCombo(ev);addScore(15);}else{FX.no($('calcin'));play.combo=0;resetCombo();}
     $('p-combo').textContent=play.combo;
     const ex=document.createElement('div');ex.className='explain';
@@ -995,13 +972,13 @@ function renderCalcQ(){
 
 /* ---- 개념 매칭 ---- */
 const MATCH_POOL=[
-  ['나이탈','철강 부식액(질산+에틸알콜)'],
+  ['나이탈','철강 부식액(질산+에탄올)'],
   ['펄라이트','페라이트+시멘타이트 층상조직'],
   ['불스아이','구상흑연주철의 흑연+페라이트 링'],
-  ['로크웰 C','기준10·시험150kgf, 120° 다이아몬드'],
+  ['로크웰 C','예비 10·총 150 kgf, 120° 다이아몬드'],
   ['비커스','136° 다이아몬드 피라미드 압입'],
-  ['천이온도','충격값이 급감하는 온도'],
-  ['크리프','고온에서 서서히 변형되는 현상'],
+  ['천이온도','충격 특성이 바뀌는 구간에서 정한 기준 온도'],
+  ['크리프','일정 응력에서 시간에 따라 변형이 진행되는 현상'],
   ['반음영','방사선 투과사진의 기하학적 흐림'],
   ['표면파','레일리파, 표면 얇은 층 집중'],
   ['FGP','페라이트 입도 평적법'],
@@ -1049,27 +1026,27 @@ function onMatchClick(b,ev){
    TEST — 필답 이론 + 실기 계산 (채점 + 결과 제출)
    ========================================================= */
 const TESTBANK=[
- {q:'브리넬 경도시험의 압입자로 옳은 것은?',o:['강구(볼)','136° 다이아몬드 피라미드','120° 다이아몬드 원뿔','원통형 강봉'],a:0,e:'브리넬은 강구, 비커스는 136° 피라미드, 로크웰C는 120° 원뿔.'},
- {q:'로크웰 경도 C스케일의 시험(총)하중은?',o:['60kgf','100kgf','150kgf','1000kgf'],a:2,e:'HRC: 기준하중 10kgf, 시험하중 150kgf, 압입자 120° 다이아몬드.'},
+ {q:'브리넬 경도 HBW에서 쓰는 압입자는?',o:['초경합금 구','136° 다이아몬드 피라미드','120° 다이아몬드 원뿔','원통형 강봉'],a:0,e:'HBW는 탄화텅스텐계 초경합금 구로 누릅니다. 비커스는 사각뿔, 로크웰 C는 원뿔형 다이아몬드를 씁니다.'},
+ {q:'로크웰 경도 C스케일의 시험(총)하중은?',o:['60kgf','100kgf','150kgf','1000kgf'],a:2,e:'HRC는 예비 10 kgf에 140 kgf를 더해 총 150 kgf를 가합니다. 꼭지각이 120°인 다이아몬드 압입자를 씁니다.'},
  {q:'비커스 경도시험 압입자의 대면각은?',o:['120°','136°','150°','90°'],a:1,e:'비커스는 대면각 136°의 다이아몬드 사각뿔.'},
- {q:'철강 조직시험에 쓰는 부식액 나이탈의 성분은?',o:['염산+물','질산+에틸알콜','황산+글리세린','불산+질산'],a:1,e:'나이탈 = 질산(HNO₃) + 에틸알콜. 철강 표준 부식액.'},
+ {q:'철강 조직 관찰에 쓰는 나이탈의 성분 조합으로 알맞은 예는?',o:['염산+물','질산+에탄올','황산+글리세린','불산+질산'],a:1,e:'질산과 알코올이 들어 있는 부식액입니다. 반응 위험이 있어 학생이 직접 섞거나 보관하지 않습니다.'},
  {q:'펄라이트를 구성하는 두 조직은?',o:['페라이트+오스테나이트','페라이트+시멘타이트','시멘타이트+마르텐사이트','흑연+페라이트'],a:1,e:'펄라이트 = 페라이트 + 시멘타이트의 층상조직.'},
- {q:'불꽃시험에서 "탄소량"을 주로 관찰하는 부위는?',o:['뿌리','중앙(파열)','끝','전체 색'],a:1,e:'뿌리=유선, 중앙=파열(탄소량), 끝=꽃가루.'},
- {q:'불꽃을 억제하여 짧고 붉게 만드는 원소가 아닌 것은?',o:['크롬(Cr)','텅스텐(W)','니켈(Ni)','망간(Mn)'],a:3,e:'Mn은 불꽃을 촉진. Cr·W·Ni·Si는 억제.'},
+ {q:'이 수업의 세 구역 그림에서 유선의 시작 부분을 보고 탄소량의 단서를 찾는 곳은?',o:['뿌리','중앙(파열)','끝','전체 색'],a:0,e:'그림의 뿌리에서 유선이 시작됩니다. 탄소강끼리 비교할 때는 유선과 파열 정도를 함께 확인하고 성분을 단정하지 않습니다.'},
+ {q:'같은 조건에서 탄소강의 불꽃 파열을 촉진하는 쪽으로 분류하는 원소는?',o:['크롬(Cr)','텅스텐(W)','니켈(Ni)','망간(Mn)'],a:3,e:'이 비교에서는 망간을 고릅니다. 불꽃의 색이나 길이만으로 특정 원소의 유무를 판단할 수는 없습니다.'},
  {q:'구상흑연주철의 불스아이 조직에서 흰 링의 조직명은?',o:['시멘타이트','페라이트','펄라이트','흑연'],a:1,e:'검은 구상 흑연을 흰 페라이트가 링으로 감쌈.'},
- {q:'초음파 탐상에서 수직탐상·두께측정에 쓰는 파는?',o:['횡파','종파','표면파','판파'],a:1,e:'종파(진행방향과 진동 일치)가 수직탐상·두께측정에 사용.'},
- {q:'표면 얇은 층에 에너지가 집중되는 초음파는?',o:['종파','횡파','표면파(레일리파)','유도파'],a:2,e:'표면파=레일리파, 표면 1파장 깊이에 집중.'},
+ {q:'일반적인 수직 탐상으로 판 두께를 잴 때 입자가 진행 방향과 나란히 진동하는 파는?',o:['횡파','종파','표면파','판파'],a:1,e:'입자가 진행 방향과 나란히 진동하는 파가 종파입니다. 앞면과 뒷면에서 돌아온 신호의 시간 차로 두께를 구합니다.'},
+ {q:'자유 표면을 따라 진행하며 에너지가 표면 부근에 집중되는 대표적인 초음파는?',o:['종파','횡파','표면파(레일리파)','유도파'],a:2,e:'레일리파는 표면을 따라 전파되며 깊이가 깊어질수록 진폭이 작아집니다.'},
  {q:'크리프 현상에 영향을 주는 주요 인자가 아닌 것은?',o:['온도','응력(하중)','시간','자기장'],a:3,e:'크리프 3대 인자: 온도·응력·시간.'},
- {q:'페라이트 결정입도 측정법 중 "절단법"의 기호는?',o:['FGC','FGI','FGP','FGA'],a:1,e:'FGC 비교법, FGI 절단법, FGP 평적법.'},
- {q:'담금질로 얻어지는 가장 단단한 조직은?',o:['페라이트','펄라이트','마르텐사이트','오스테나이트'],a:2,e:'급랭 시 마르텐사이트 생성(가장 경함).'},
- {q:'공석강(0.77%C)을 상온에서 관찰하면 나타나는 조직은?',o:['페라이트만','펄라이트','시멘타이트만','오스테나이트'],a:1,e:'공석강은 100% 펄라이트.'},
- {q:'조직시험 절차로 올바른 순서는?',o:['부식→연마→검경','연마→부식→검경','검경→연마→부식','부식→검경→연마'],a:1,e:'거친연마→미세연마→부식→검경.'},
+ {q:'이 수업의 페라이트 결정입도 기호에서 직선과 입계의 교점을 세는 방법의 약호는?',o:['FGC','FGI','FGP','FGA'],a:1,e:'이 자료에서는 비교법 C, 절단법 I, 평적법 P로 구분합니다. 직선과 입계가 만나는 점을 세는 방법은 FGI입니다.'},
+ {q:'탄소강을 오스테나이트 상태에서 빠르게 담금질할 때 생기는 매우 단단한 조직은?',o:['페라이트','펄라이트','마르텐사이트','오스테나이트'],a:2,e:'충분히 빠르게 냉각하면 마르텐사이트가 생성됩니다. 실제 경도와 분율은 조성과 냉각 조건에 따라 달라집니다.'},
+ {q:'공석 탄소강(약 0.77%C)을 오스테나이트 상태에서 충분히 천천히 냉각하면 상온에서 주로 보이는 조직은?',o:['페라이트만','펄라이트','시멘타이트만','오스테나이트'],a:1,e:'공석 조성의 오스테나이트가 느린 냉각 중 페라이트와 시멘타이트가 층을 이룬 펄라이트로 변합니다.'},
+ {q:'연마와 부식을 거친 탄소강의 조직을 관찰할 때 준비 기록의 순서는?',o:['부식→연마→검경','연마→부식→검경','검경→연마→부식','부식→검경→연마'],a:1,e:'시편의 관찰면을 미세하게 연마한 뒤 부식 처리한 표면을 관찰합니다. 학생은 준비된 시편과 사진을 사용합니다.'},
  {q:'방사선 투과사진에서 선원 크기·거리로 생기는 흐림을 무엇이라 하나?',o:['산란','반음영(penumbra)','회절','노이즈'],a:1,e:'기하학적 흐림 = 반음영.'},
- {q:'표면의 미세돌기가 붙었다 떨어지며 입자가 이탈하는 마모는?',o:['연삭마모','응착마모','부식마모','피로마모'],a:1,e:'응착(adhesive)마모.'},
+ {q:'표면의 미세돌기가 붙었다 떨어지며 입자가 이탈하는 마모는?',o:['연삭마모','응착마모','부식마모','피로마모'],a:1,e:'접촉점이 국부적으로 붙었다가 상대 운동으로 떨어져 재료가 옮겨 가거나 이탈하는 응착마모입니다.'},
  {q:'불림(normalizing)의 냉각 방법은?',o:['노 안에서 서랭','공기 중 냉각','물에 급랭','기름에 냉각'],a:1,e:'불림=공랭으로 조직 표준화·미세화.'},
- {q:'충격값의 단위로 옳은 것은?',o:['kgf','kgf·m/cm²','kgf/mm²','mm'],a:1,e:'충격값 = 충격에너지/단면적 → kgf·m/cm².'},
+ {q:'에너지 E를 kgf·m, 노치부 순단면적을 cm²로 넣었을 때 충격값 E/A₀의 단위는?',o:['kgf','kgf·m/cm²','kgf/mm²','mm'],a:1,e:'에너지를 면적으로 나눈 단위는 kgf·m/cm²입니다. 샤르피 흡수에너지 자체를 줄(J)로 보고하는 경우와 구별합니다.'},
  {q:'코일에 교류를 흘려 시험체 표면에 생기는 맴돌이 전류의 변화로 결함을 찾는 비파괴검사는?',o:['자분탐상(MT)','침투탐상(PT)','와전류탐상(ET)','초음파탐상(UT)'],a:2,e:'와전류탐상(ET) — 전기가 통하는 재료에 쓰고, 닿지 않고도 빠르게 표면 근처 결함을 찾습니다.'},
- {q:'와전류탐상(ET)에 대한 설명으로 틀린 것은?',o:['전기가 통하는 재료에만 쓸 수 있다','시험체에 닿지 않고도 검사할 수 있다','표면과 표면 가까운 결함 검출에 알맞다','두꺼운 강판 깊은 내부 결함 검출에 가장 알맞다'],a:3,e:'와전류는 표면 가까이에만 흐릅니다(표피효과). 깊은 내부 결함은 초음파(UT)·방사선(RT)으로 봅니다.'},
+ {q:'와전류탐상(ET)에 대한 설명으로 틀린 것은?',o:['전기가 통하는 재료에만 쓸 수 있다','시험체에 닿지 않고도 검사할 수 있다','표면과 표면 가까운 결함 검출에 알맞다','두꺼운 강판 깊은 내부 결함 검출에 가장 알맞다'],a:3,e:'교류로 유도된 전류의 밀도는 깊이가 커지면 작아집니다. 일반적인 와전류탐상은 두꺼운 강판 깊숙한 결함의 검사에 적합하지 않습니다.'},
  {q:'실기 불꽃시험 예시 강종 중 고속도공구강은?',o:['SM25C','STC105','SKH51','STD11'],a:2,e:'SKH51이 고속도강(W-Mo-Cr-V).'}
 ];
 let test={i:0,order:[],correct:0,wrong:[],mistakes:0,t0:0,done:false};
@@ -1168,22 +1145,8 @@ refreshHome();renderTopics();
      저장소에 사본을 두지 않는다. 화면을 고쳐야 하면 links 저장소에서 고친다. -->
 <!-- 그림 — 공용 도우미(fig.js) + 이 도구의 그림 모음(figs.js). 배우기와 수업 슬라이드가 같은 그림을 쓴다. lesson.js 보다 먼저 -->
 <script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
-<script src="figs.js"></script>
-<script src="lesson.js"></script>
-<style>
-/* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
-   재료기호 · 전자회로 마스터와 같은 방식. 빈칸(.bp-bl)이 하나라도 닫혀 있으면 흐림 — 열리는 대로 CSS 가 알아서 걷는다. 크게 보기 창(#bp-zin)도 같다. */
-.gi-vw{position:relative}
-.gi-veil{transition:filter .35s,opacity .35s}
-span.gi-veil{display:inline-block}
-#bp-in:has(.bp-bl:not(.on)) .gi-veil,#bp-zin:has(.bp-bl:not(.on)) .gi-veil{filter:blur(9px) grayscale(.3);opacity:.75}
-.gi-vw::after{content:"🔒 빈칸을 다 열면 그림이 보여요";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:12px;padding:.35em .9em;font-size:clamp(12px,1.1vw,20px);font-weight:700;white-space:nowrap;pointer-events:none;display:none}
-#bp-in:has(.bp-bl:not(.on)) .gi-vw::after,#bp-zin:has(.bp-bl:not(.on)) .gi-vw::after{display:block}
-/* 발문·퀴즈 글이 빈칸 답을 말하면 퀴즈 통째로(문제·보기·해설) 흐림 — 보기 하나만 흐리면 그게 정답 힌트가 된다(12-09) */
-.gi-qlock{display:none;font-size:.78em;font-weight:700;background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:10px;padding:.05em .6em;margin-right:.45em;vertical-align:middle}
-#bp-in:has(.bp-bl:not(.on)) .gi-qlock,#bp-zin:has(.bp-bl:not(.on)) .gi-qlock{display:inline-block}
-.ps-root .gi-qlock{display:none!important}
-</style>
+<script src="figs.js?v=1216m2"></script>
+<script src="lesson.js?v=1216m2"></script>
 <script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <!-- 공용 기록 초기화 (교실 공용 PC용) -->
 <script src="https://hongyul67-cpu.github.io/links/reset.js"></script>
