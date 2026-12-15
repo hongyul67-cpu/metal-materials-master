@@ -718,3 +718,12 @@ LESSON.forEach(function(s,i){
   s.materials=(s.materials||[]).map(function(m){return {label:'응용 · '+m.label,url:m.url};});
   if(i===19) s.materials.push({label:'응용 · 준비된 시편의 불꽃 기록 읽기',url:HOME+'specimen-clues.html?observed-stage=2#slides'});
 });
+
+var practiceModes=['spark','spark','match','calc','calc','calc','calc','calc','calc','calc',
+                   'match','match','match','struct','struct','struct','test','match','test','test'];
+var practiceTitles={spark:'불꽃 판별',struct:'조직 판별',calc:'브리넬·충격 계산 훈련',match:'개념 매칭',test:'필답 20문항'};
+LESSON.forEach(function(slide,i){
+  var mode=practiceModes[i];
+  slide.go=['응용 · '+practiceTitles[mode],HOME+'?practice='+mode];
+  slide.materials.push({label:slide.go[0],url:slide.go[1]});
+});
