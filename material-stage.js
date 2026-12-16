@@ -142,7 +142,9 @@
       } else if (!(file==='defect-method' && no<3)) {
         for (const node of worksheet.querySelectorAll(':scope > '+selector.split(',').join(',:scope > ')))panel.append(copyCase(node,no));
       }
-      heading.after(panel);
+      // 공통 장 목차의 제목·첫 설명 문단은 그림이 추가되어도 같게 유지한다.
+      const intro = stage.querySelector(':scope > p:not(.prompt):not(#slidePrompt)');
+      (intro || heading).after(panel);
     }
     if (!window.SlideActivity || stage.querySelector(':scope > .slide-activity-nav')) return;
     const original=[...stage.children].filter(x=>x!==heading&&!x.matches('small,.material-case,.slide-activity-nav'));
